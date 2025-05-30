@@ -6,6 +6,7 @@ import LoadingMessage from '../components/LoadingMessage';
 import DBSettingsModal from '../components/DBSettingsModal';
 import SampleQueries from '../components/SampleQueries';
 import { Navbar } from '../components';
+import DatabaseSidebar from '../components/DatabaseSidebar';
 
 function ChatPage() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -153,53 +154,66 @@ function ChatPage() {
         }}
       />
 
-      <main className="flex-1 overflow-y-auto p-4">
-        <div className="max-w-4xl mx-auto mt-40">
-          {!dbSettings.dbUri ? (
-            <div className="text-center text-gray-500 mt-8">
-              Please configure your database settings first
-            </div>
-          ) : messages.length === 0 ? (
-            <div className="text-center text-gray-500 mt-8">
-              Start by entering a database query or question
-            </div>
-          ) : (
-            <>
-              {messages.map((message) => (
-                <ChatMessage key={message.id} message={message} />
-              ))}
-              {isLoading && <LoadingMessage />}
-            </>
-          )}
-          <div ref={messagesEndRef} />
-        </div>
-      </main>
+      {/* Main content area including sidebar and chat */}
+      <div className="flex flex-1 overflow-hidden">
+        {/* Sidebar */}
+        {dbSettings.dbUri && (
+          <div className="flex-shrink-0">
+            <DatabaseSidebar dbUri={dbSettings.dbUri} />
+          </div>
+        )}
 
-      <footer className="border-t border-gray-200 bg-white">
-        <div className="max-w-4xl mx-auto p-4">
-          {dbSettings.dbUri && messages.length === 0 && showSampleQueries && (
-            <SampleQueries onQueryClick={handleSampleQueryClick} />
-          )}
-          <form onSubmit={handleSubmit} className="flex gap-4">
-            <input
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder={dbSettings.dbUri ? "Enter your query or question..." : "Configure database settings first"}
-              className="flex-1 rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              disabled={isLoading}
-            />
-            <button
-              type="submit"
-              disabled={isLoading || !input.trim()}
-              className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
-            >
-              <Send className="w-4 h-4" />
-              {isLoading ? 'Running...' : 'Send'}
-            </button>
-          </form>
+        {/* Chat area with footer */}
+        <div className="flex flex-col flex-1">
+          <main className="flex-1 overflow-y-auto p-4">
+            <div className="max-w-4xl mx-auto mt-40">
+              {!dbSettings.dbUri ? (
+                <div className="text-center text-gray-500 mt-8">
+                  Please configure your database settings first
+                </div>
+              ) : messages.length === 0 ? (
+                <div className="text-center text-gray-500 mt-8">
+                  Start by entering a database query or question
+                </div>
+              ) : (
+                <>
+                  {messages.map((message) => (
+                    <ChatMessage key={message.id} message={message} />
+                  ))}
+                  {isLoading && <LoadingMessage />}
+                </>
+              )}
+              <div ref={messagesEndRef} />
+            </div>
+          </main>
+
+          <footer className="border-t border-gray-200 bg-white">
+            <div className="max-w-4xl mx-auto p-4">
+              {dbSettings.dbUri && messages.length === 0 && showSampleQueries && (
+                <SampleQueries onQueryClick={handleSampleQueryClick} />
+              )}
+              <form onSubmit={handleSubmit} className="flex gap-4">
+                <input
+                  type="text"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder={dbSettings.dbUri ? "Enter your query or question..." : "Configure database settings first"}
+                  className="flex-1 rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  disabled={isLoading}
+                />
+                <button
+                  type="submit"
+                  disabled={isLoading || !input.trim()}
+                  className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                >
+                  <Send className="w-4 h-4" />
+                  {isLoading ? 'Running...' : 'Send'}
+                </button>
+              </form>
+            </div>
+          </footer>
         </div>
-      </footer>
+      </div>
 
       <DBSettingsModal
         isOpen={isSettingsOpen}
