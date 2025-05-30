@@ -1,6 +1,6 @@
 import React from 'react';
 import { Message } from '../types';
-import { User, Bot, Database, ArrowRight, Lightbulb, Table2, Columns, Copy, Download, Check, BotMessageSquare } from 'lucide-react';
+import { User, Bot, Database, ArrowRight, Lightbulb, Table2, Columns, Copy, Download, Check, BotMessageSquare, Play, Pause } from 'lucide-react';
 import DataVisualization from './DataVisualization';
 
 interface ChatMessageProps {
@@ -9,8 +9,8 @@ interface ChatMessageProps {
 
 export default function ChatMessage({ message }: ChatMessageProps) {
   const [copied, setCopied] = React.useState(false);
-
-
+  const [isLoading,setIsLoading] = React.useState(false);
+const [audioUrl, setAudioUrl] = React.useState(null);
   console.log('Rendering ChatMessage:', message.id, message.role, message.content);
   
 
@@ -46,6 +46,36 @@ export default function ChatMessage({ message }: ChatMessageProps) {
     document.body.removeChild(link);
   };
 
+  const handleTextToSpeech = async () => {
+    if (!message.result?.info.natural_response) return;
+    
+    setIsLoading(true);
+    try {
+      const response = await fetch('http://localhost:5000/api/text-to-speech', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          text: message.result.info.natural_response
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Speech synthesis failed');
+      }
+
+      const audioBlob = await response.blob();
+      const audioUrl = URL.createObjectURL(audioBlob);
+      setAudioUrl(audioUrl);
+
+    } catch (error) {
+      console.error('Text-to-speech error:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <div className={`flex gap-4 p-4 ${message.role === 'assistant' ? 'bg-gray-50' : ''}`}>
       <div className="flex-shrink-0">
@@ -60,8 +90,61 @@ export default function ChatMessage({ message }: ChatMessageProps) {
         )}
       </div>
       <div className="flex-1">
-        <div className="text-sm text-gray-500 mb-1">
+        <div className="flex justify-between gap-2 mb-2">
+           <div className="text-sm text-gray-500 mb-1">
           {message.role === 'user' ? 'You' : 'Assistant'} • {new Date(message.timestamp).toLocaleTimeString()}
+        </div>
+
+        {
+          message.role === "assistant" && message.result.info.natural_response && (
+            <>
+             <div className="flex items-center gap-2">
+                <button
+                onClick={audioUrl ? () => {
+                URL.revokeObjectURL(audioUrl);
+                setAudioUrl(null);
+                setIsLoading(false);
+                } : handleTextToSpeech}
+                disabled={isLoading}
+                className="border border-blue-600 text-blue-600 px-4 py-2 rounded-lg hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                >
+              {audioUrl ? (
+                <>
+                                <Pause className="w-4 h-4" />
+
+                Stop
+                </>
+              ) : (
+                <>
+                <Play className="w-4 h-4" />
+                {isLoading ? 'Loading...' : 'Listen'}
+                </>
+              )}
+              </button>
+              {audioUrl && (
+                <div className="flex items-center gap-1">
+                <div className="w-1 h-4 bg-blue-500 animate-[pulse_1s_ease-in-out_infinite]"></div>
+                <div className="w-1 h-6 bg-blue-500 animate-[pulse_1s_ease-in-out_infinite_0.2s]"></div>
+                <div className="w-1 h-8 bg-blue-500 animate-[pulse_1s_ease-in-out_infinite_0.4s]"></div>
+                <div className="w-1 h-6 bg-blue-500 animate-[pulse_1s_ease-in-out_infinite_0.6s]"></div>
+                <div className="w-1 h-4 bg-blue-500 animate-[pulse_1s_ease-in-out_infinite_0.8s]"></div>
+                </div>
+              )}
+             </div>
+             {audioUrl && (
+               <audio
+               src={audioUrl}
+               autoPlay
+               onEnded={() => {
+                 URL.revokeObjectURL(audioUrl);
+                 setAudioUrl(null);
+                 setIsLoading(false);
+               }}
+               />
+             )}
+            </>
+          )
+        }
         </div>
         <div className="text-gray-900">{message.content}</div>
         {message.result && (

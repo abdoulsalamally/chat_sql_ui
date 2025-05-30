@@ -22,23 +22,43 @@ interface MySQLSettings {
   database: string;
 }
 
+const getStoredSettings = () => {
+  try {
+    const stored = localStorage.getItem('DbSettings');
+    if (stored) {
+      return JSON.parse(stored);
+    }
+    return null;
+  } catch (error) {
+    console.error('Error reading settings from localStorage:', error);
+    return null;
+  }
+};
+
 export default function SettingsModal({ isOpen, onClose, onSave, initialSettings }: SettingsModalProps) {
-  const [dbName, setDbName] = useState(initialSettings?.dbName || '');
-  const [dbUri, setDbUri] = useState(initialSettings?.dbUri || '');
-  const [aiModel, setAiModel] = useState<'openai' | 'claude'>(initialSettings?.aiModel || 'openai');
+  const storedSettings = getStoredSettings();
+  const [dbName, setDbName] = useState(storedSettings?.dbName || initialSettings?.dbName || '');
+  const [dbUri, setDbUri] = useState(storedSettings?.dbUri || initialSettings?.dbUri || '');
+  const [aiModel, setAiModel] = useState<'openai' | 'claude'>(
+    storedSettings?.aiModel || initialSettings?.aiModel || 'openai'
+  );
   const [isTestingConnection, setIsTestingConnection] = useState(false);
   const [connectionStatus, setConnectionStatus] = useState<'none' | 'success' | 'error'>('none');
   const [errorMessage, setErrorMessage] = useState('');
-  const [useDefaultDb, setUseDefaultDb] = useState(false);
+  const [useDefaultDb, setUseDefaultDb] = useState(
+    storedSettings?.dbUri === DEFAULT_DB_URI || false
+  );
   const [activeTab, setActiveTab] = useState<'database' | 'ai'>('database');
-  const [dbType, setDbType] = useState<'postgresql' | 'mysql'>('postgresql');
+  const [dbType, setDbType] = useState<'postgresql' | 'mysql'>(
+    typeof storedSettings?.dbUri === 'object' ? 'mysql' : 'postgresql'
+  );
   const [mysqlSettings, setMysqlSettings] = useState<MySQLSettings>({
     dialect: 'mysql',
-    username: '',
-    password: '',
-    host: '',
-    port: 3306,
-    database: ''
+    username: typeof storedSettings?.dbUri === 'object' ? storedSettings.dbUri.username : '',
+    password: typeof storedSettings?.dbUri === 'object' ? storedSettings.dbUri.password : '',
+    host: typeof storedSettings?.dbUri === 'object' ? storedSettings.dbUri.host : '',
+    port: typeof storedSettings?.dbUri === 'object' ? storedSettings.dbUri.port : 3306,
+    database: typeof storedSettings?.dbUri === 'object' ? storedSettings.dbUri.database : ''
   });
 
   if (!isOpen) return null;
@@ -63,6 +83,8 @@ export default function SettingsModal({ isOpen, onClose, onSave, initialSettings
         aiModel,
       };
       
+      // Save to localStorage
+      localStorage.setItem('DbSettings', JSON.stringify(settings));
       onSave(settings);
       onClose();
     }

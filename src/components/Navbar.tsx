@@ -11,6 +11,20 @@ interface NavbarProps {
 }
 
 export default function Navbar({ showSettings, onSettingsClick, settingsStatus }: NavbarProps) {
+  // Add this function to get database name
+  const getStoredDbName = () => {
+    try {
+      const stored = localStorage.getItem('DbSettings');
+      if (stored) {
+        const settings = JSON.parse(stored);
+        return settings.dbName || 'Database';
+      }
+      return 'Database';
+    } catch (error) {
+      return 'Database';
+    }
+  };
+
   return (
     <header className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-md z-50 border-b border-gray-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -19,6 +33,18 @@ export default function Navbar({ showSettings, onSettingsClick, settingsStatus }
             <BotMessageSquare className="w-6 h-6 text-blue-600" />
             <span className="text-xl font-bold text-gray-900">Agentic SQL</span>
           </Link>
+
+          {/* Add the connection badge */}
+          {settingsStatus?.hasDbUri && (
+            <div className="absolute left-1/2 transform -translate-x-1/2 flex items-center gap-2">
+              <div className="flex items-center gap-2 px-3 py-1.5 bg-green-50 border border-green-200 rounded-full">
+                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
+                <span className="text-sm text-green-700">
+                  Connected to {getStoredDbName()}
+                </span>
+              </div>
+            </div>
+          )}
 
           {showSettings ? (
             <div className="flex items-center gap-4">

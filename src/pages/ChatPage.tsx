@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Message, QueryRequest } from '../types';
+import { Message, QueryRequest, Settings } from '../types';
 import ChatMessage from '../components/ChatMessage';
 import { Send } from 'lucide-react';
 import LoadingMessage from '../components/LoadingMessage';
@@ -12,9 +12,22 @@ function ChatPage() {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [dbSettings, setDbSettings] = useState(() => {
-    const savedSettings = localStorage.getItem('dbSettings');
-    return savedSettings ? JSON.parse(savedSettings) : { dbName: '', dbUri: '' };
+  const [dbSettings, setDbSettings] = useState<Settings>(() => {
+    try {
+      const savedSettings = localStorage.getItem('DbSettings'); // Note: Changed from 'dbSettings' to 'DbSettings'
+      if (savedSettings) {
+        const parsed = JSON.parse(savedSettings);
+        return {
+          dbName: parsed.dbName || '',
+          dbUri: parsed.dbUri || '',
+          aiModel: parsed.aiModel || 'openai'
+        };
+      }
+      return { dbName: '', dbUri: '', aiModel: 'openai' };
+    } catch (error) {
+      console.error('Error loading settings:', error);
+      return { dbName: '', dbUri: '', aiModel: 'openai' };
+    }
   });
   const [showTooltip, setShowTooltip] = useState(false);
   const [showSampleQueries, setShowSampleQueries] = useState(true);
@@ -66,16 +79,17 @@ function ChatPage() {
 
     try {
       const getResultsApiUrl = 'http://localhost:5000/api/getResult';
-      // const getResultsApiUrl = 'https://api.chatsql.ayanmn18.live/api/getResult';
+      const payload: QueryRequest = {
+        query: input,
+        uri: dbSettings.dbUri
+      };
+
       const response = await fetch(getResultsApiUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          query: input,
-          uri: dbSettings.dbUri,
-        } as QueryRequest),
+        body: JSON.stringify(payload),
       });
 
       if (response.status !== 200) {
@@ -116,7 +130,7 @@ function ChatPage() {
     }
   };
 
-  const handleSaveSettings = (settings: { dbName: string; dbUri: string }) => {
+  const handleSaveSettings = (settings: Settings) => {
     setDbSettings(settings);
     setIsSettingsOpen(false);
     setShowTooltip(false);
