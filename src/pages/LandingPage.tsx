@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { MessageSquare, Users, ArrowRight, Github, Twitter, Linkedin, Database } from 'lucide-react';
+import { MessageSquare, Users, ArrowRight, Github, Twitter, Linkedin, Database, BotMessageSquare } from 'lucide-react';
 import { ContactForm, Navbar } from '../components';
 
 export default function LandingPage() {
@@ -42,7 +42,7 @@ export default function LandingPage() {
       <section id="features" className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
           <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
-            Why Choose ChatSQL?
+            Why Choose Agentic SQL?
           </h2>
           <div className="grid md:grid-cols-3 gap-8">
             <div className="bg-white p-6 rounded-xl shadow-sm">
@@ -143,16 +143,16 @@ export default function LandingPage() {
               Get in Touch
             </h2>
             <p className="text-gray-600 mb-8">
-              Have questions about ChatSQL? We're here to help! Reach out to our team.
+              Have questions about Agentic SQL? We're here to help! Reach out to our team.
             </p>
             <div className="flex justify-center gap-6 mb-12">
-              <a href="https://github.com/ayan-mn18" target='_blank' className="text-gray-600 hover:text-gray-900">
+              <a href="https://github.com/abdoulsalamally" target='_blank' className="text-gray-600 hover:text-gray-900">
                 <Github className="w-6 h-6" />
               </a>
-              <a href="https://x.com/AyanMn18" target='_blank' className="text-gray-600 hover:text-gray-900">
+              <a href="https://x.com/abdoulsalamally" target='_blank' className="text-gray-600 hover:text-gray-900">
                 <Twitter className="w-6 h-6" />
               </a>
-              <a href="https://www.linkedin.com/in/ayan-mn18/" target='_blank' className="text-gray-600 hover:text-gray-900">
+              <a href="https://www.linkedin.com/in/abdoulsalamally/" target='_blank' className="text-gray-600 hover:text-gray-900">
                 <Linkedin className="w-6 h-6" />
               </a>
             </div>
@@ -166,11 +166,11 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex items-center gap-2">
-              <Database className="w-5 h-5 text-blue-600" />
-              <span className="font-semibold text-gray-900">ChatSQL</span>
+              <BotMessageSquare className="w-5 h-5 text-blue-600" />
+              <span className="font-semibold text-gray-900">Agentic SQL</span>
             </div>
             <div className="text-sm text-gray-600">
-              © 2025 ChatSQL. All rights reserved.
+              © 2025 AgenticSQL. All rights reserved.
             </div>
           </div>
         </div>

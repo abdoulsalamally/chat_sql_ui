@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Database, Settings as SettingsIcon } from 'lucide-react';
+import { BotMessageSquare, Database, Settings as SettingsIcon } from 'lucide-react';
 
 interface NavbarProps {
   showSettings?: boolean;
@@ -16,8 +16,8 @@ export default function Navbar({ showSettings, onSettingsClick, settingsStatus }
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4">
           <Link to="/" className="flex items-center gap-2">
-            <Database className="w-6 h-6 text-blue-600" />
-            <span className="text-xl font-bold text-gray-900">ChatSQL</span>
+            <BotMessageSquare className="w-6 h-6 text-blue-600" />
+            <span className="text-xl font-bold text-gray-900">Agentic SQL</span>
           </Link>
 
           {showSettings ? (
