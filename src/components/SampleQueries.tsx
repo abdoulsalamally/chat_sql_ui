@@ -1,7 +1,7 @@
-
 import { Sparkles } from 'lucide-react';
 
 interface SampleQueriesProps {
+  queries: string[];
   onQueryClick: (query: string) => void;
 }
 
@@ -12,22 +12,22 @@ const sampleQueries = [
 ];
 
 
-export default function SampleQueries({ onQueryClick }: SampleQueriesProps) {
+export default function SampleQueries({ queries, onQueryClick }: SampleQueriesProps) {
+  if (queries.length === 0) return null;
+
   return (
-    <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-4 mb-4">
-      <div className="flex items-center gap-2 mb-3">
-        <Sparkles className="w-5 h-5 text-blue-600" />
-        <h3 className="text-sm font-medium text-blue-900">Try these fun queries!</h3>
-      </div>
+    <div className="mb-6">
+      <h3 className="text-sm font-medium text-gray-900 mb-3">
+        Sample queries to get started:
+      </h3>
       <div className="flex flex-wrap gap-2">
-        {sampleQueries.map(({ emoji, query }) => (
+        {queries.map((query, index) => (
           <button
-            key={query}
+            key={index}
             onClick={() => onQueryClick(query)}
-            className="flex items-center gap-2 px-3 py-2 bg-white rounded-full shadow-sm border border-blue-100 text-sm text-gray-700 hover:bg-blue-50 hover:border-blue-200 transition-colors"
+            className="text-sm bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full transition-colors duration-200"
           >
-            <span>{emoji}</span>
-            <span>{query}</span>
+            {query}
           </button>
         ))}
       </div>

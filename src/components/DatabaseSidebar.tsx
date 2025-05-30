@@ -70,7 +70,7 @@ export default function DatabaseSidebar({ dbUri }: DatabaseSidebarProps) {
 
   return (
     <div className="w-64 bg-gray-50 border-r border-gray-200 h-full overflow-y-auto">
-      {/* Add title section */}
+      {/* Title section remains the same */}
       <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-4">
         <h2 className="text-white font-medium text-lg">Database Explorer</h2>
         <p className="text-blue-100 text-sm mt-1">
@@ -85,7 +85,12 @@ export default function DatabaseSidebar({ dbUri }: DatabaseSidebarProps) {
         >
           <div className="flex items-center gap-2">
             <Database className="w-5 h-5 text-blue-600" />
-            <span className="font-medium text-gray-700">Database Tables</span>
+            <span className="font-medium text-gray-700">
+              DB Tables
+              <span className="ml-2 text-sm text-gray-500">
+                ({isLoading ? '...' : tables.length})
+              </span>
+            </span>
           </div>
           {isExpanded ? (
             <ChevronDown className="w-4 h-4 text-gray-400" />

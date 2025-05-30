@@ -32,6 +32,7 @@ function ChatPage() {
   });
   const [showTooltip, setShowTooltip] = useState(false);
   const [showSampleQueries, setShowSampleQueries] = useState(true);
+  const [sampleQueries, setSampleQueries] = useState<string[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -41,6 +42,36 @@ function ChatPage() {
   useEffect(() => {
     scrollToBottom();
   }, [messages]);
+
+  useEffect(() => {
+    const fetchSuggestions = async () => {
+      if (!dbSettings.dbUri) return;
+      
+      try {
+        const response = await fetch('http://localhost:5000/api/getSuggestions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            uri: dbSettings.dbUri
+          }),
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to fetch suggestions');
+        }
+
+        const data = await response.json();
+        setSampleQueries(data.suggestions || []);
+      } catch (error) {
+        console.error('Error fetching suggestions:', error);
+        setSampleQueries([]);
+      }
+    };
+
+    fetchSuggestions();
+  }, [dbSettings.dbUri]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -190,7 +221,10 @@ function ChatPage() {
           <footer className="border-t border-gray-200 bg-white">
             <div className="max-w-4xl mx-auto p-4">
               {dbSettings.dbUri && messages.length === 0 && showSampleQueries && (
-                <SampleQueries onQueryClick={handleSampleQueryClick} />
+                <SampleQueries 
+                  queries={sampleQueries} 
+                  onQueryClick={handleSampleQueryClick} 
+                />
               )}
               <form onSubmit={handleSubmit} className="flex gap-4">
                 <input
