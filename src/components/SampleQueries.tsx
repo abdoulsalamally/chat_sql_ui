@@ -6,9 +6,9 @@ interface SampleQueriesProps {
 }
 
 const sampleQueries = [
-  { emoji: '🔥', query: "What are the top 5 most expensive tracks?" },
-  { emoji: '🎶', query: "How many tracks are in each genre?" },
-  { emoji: '🕵️‍♂️', query: "List all employees and their job titles." },
+  { emoji: '🔥', query: "Donne moi le rapport de ses cras de ABDOUL Salam Ally dans le moi de Mai 2025" },
+  { emoji: '🎶', query: "Donne moi la liste des employés qui sont activé avec leurs noms avec le nombre de leurs cras dans le moi du Mai 2025" },
+  { emoji: '🕵️‍♂️', query: "Combien des absences avons nous pour le moi de Mai 2025 pour chaque employé et donner aussi leur noms" },
 ];
 
 
