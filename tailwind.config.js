@@ -4,7 +4,6 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
-      // Add custom colors if needed
       backgroundColor: {
         'dark-primary': '#1a1a1a',
         'dark-secondary': '#2d2d2d',
@@ -15,5 +14,7 @@ export default {
       }
     },
   },
-  plugins: [],
+  plugins: [
+    require('tailwind-scrollbar')({ nocompatible: true }),
+  ],
 };

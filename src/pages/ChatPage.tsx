@@ -245,7 +245,10 @@ function ChatPage() {
 
         {/* Chat area with footer */}
         <div className="flex flex-col flex-1 bg-white dark:bg-gray-800">
-          <main className="flex-1 overflow-y-auto p-4">
+          <main className="flex-1 overflow-y-auto p-4
+            scrollbar-thin scrollbar-thumb-gray-300 dark:scrollbar-thumb-gray-600 
+            scrollbar-track-gray-100 dark:scrollbar-track-gray-800/50
+            hover:scrollbar-thumb-gray-400 dark:hover:scrollbar-thumb-gray-500">
             <div className="max-w-4xl mx-auto mt-40">
               {!dbSettings.dbUri ? (
                 <div className="text-center text-gray-500 dark:text-gray-400 mt-8">

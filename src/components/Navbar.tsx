@@ -1,5 +1,13 @@
 import { Link } from 'react-router-dom';
-import { BotMessageSquare, Database, Settings as SettingsIcon } from 'lucide-react';
+import { 
+  BotMessageSquare, 
+  Database, 
+  Settings as SettingsIcon,
+  Sun,
+  Moon,
+  Monitor
+} from 'lucide-react';
+import { useTheme } from '../contexts/ThemeContext';
 
 interface NavbarProps {
   showSettings?: boolean;
@@ -11,6 +19,8 @@ interface NavbarProps {
 }
 
 export default function Navbar({ showSettings, onSettingsClick, settingsStatus }: NavbarProps) {
+  const { theme, setTheme } = useTheme();
+  
   const getStoredDbName = () => {
     try {
       const stored = localStorage.getItem('DbSettings');
@@ -23,6 +33,24 @@ export default function Navbar({ showSettings, onSettingsClick, settingsStatus }
       return 'Database';
     }
   };
+
+  const themeButtons = [
+    {
+      theme: 'system' as const,
+      icon: Monitor,
+      label: 'System Theme'
+    },
+    {
+      theme: 'dark' as const,
+      icon: Moon,
+      label: 'Dark Theme'
+    },
+    {
+      theme: 'light' as const,
+      icon: Sun,
+      label: 'Light Theme'
+    }
+  ];
 
   return (
     <header className="fixed top-0 left-0 right-0 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 z-50">
@@ -50,6 +78,23 @@ export default function Navbar({ showSettings, onSettingsClick, settingsStatus }
 
           {showSettings ? (
             <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2">
+                {themeButtons.map(({ theme: t, icon: Icon, label }) => (
+                  <button
+                    key={t}
+                    onClick={() => setTheme(t)}
+                    className={`p-2 rounded-lg transition-colors
+                      ${theme === t
+                        ? 'bg-gray-100 dark:bg-gray-700 text-blue-600 dark:text-blue-400'
+                        : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
+                      }`}
+                    title={label}
+                  >
+                    <Icon className="w-5 h-5" />
+                  </button>
+                ))}
+              </div>
+              
               <div className="relative">
                 <button
                   onClick={onSettingsClick}

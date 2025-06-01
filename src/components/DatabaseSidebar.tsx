@@ -69,7 +69,10 @@ export default function DatabaseSidebar({ dbUri }: DatabaseSidebarProps) {
   
 
   return (
-    <div className="w-64 bg-gray-50 dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 h-full overflow-y-auto">
+    <div className="w-64 bg-gray-50 dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 h-full overflow-y-auto
+    scrollbar-thin scrollbar-thumb-gray-300 dark:scrollbar-thumb-gray-600 
+    scrollbar-track-gray-100 dark:scrollbar-track-gray-800/50
+    hover:scrollbar-thumb-gray-400 dark:hover:scrollbar-thumb-gray-500">
       {/* Title section */}
       <div className="bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-700 dark:to-blue-800 p-4">
         <h2 className="text-white font-medium text-lg">Database Explorer</h2>

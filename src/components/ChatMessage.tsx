@@ -77,7 +77,11 @@ const [audioUrl, setAudioUrl] = React.useState(null);
   };
 
   return (
-    <div className={`flex gap-4 p-4 ${message.role === 'assistant' ? 'bg-gray-50 dark:bg-gray-800/50' : ''}`}>
+    <div className={`flex gap-4 p-4 overflow-y-auto
+    scrollbar-thin scrollbar-thumb-gray-300 dark:scrollbar-thumb-gray-600 
+    scrollbar-track-gray-100 dark:scrollbar-track-gray-800/50
+    hover:scrollbar-thumb-gray-400 dark:hover:scrollbar-thumb-gray-500
+    ${message.role === 'assistant' ? 'bg-gray-50 dark:bg-gray-800/50' : ''}`}>
       <div className="flex-shrink-0">
         {message.role === 'user' ? (
           <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center">
@@ -197,7 +201,10 @@ const [audioUrl, setAudioUrl] = React.useState(null);
                 )}
 
                  {message.result.info.query && (
-                  <div className="bg-gray-900 dark:bg-gray-950 p-4 rounded-lg overflow-x-auto">
+                  <div className="bg-gray-900 dark:bg-gray-950 p-4 rounded-lg overflow-x-auto
+  scrollbar-thin scrollbar-thumb-gray-600 dark:scrollbar-thumb-gray-500 
+  scrollbar-track-gray-800 dark:scrollbar-track-gray-900
+  hover:scrollbar-thumb-gray-500 dark:hover:scrollbar-thumb-gray-400">
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
                         <Database className="w-4 h-4 text-gray-400 dark:text-gray-500" />
