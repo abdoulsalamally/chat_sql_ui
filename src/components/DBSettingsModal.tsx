@@ -156,9 +156,9 @@ export default function SettingsModal({ isOpen, onClose, onSave, initialSettings
           id="useDefaultDb"
           checked={useDefaultDb}
           onChange={(e) => handleUseDefaultDb(e.target.checked)}
-          className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+          className="h-4 w-4 text-blue-600 focus:ring-blue-500 dark:focus:ring-blue-400 border-gray-300 dark:border-gray-600 rounded"
         />
-        <label htmlFor="useDefaultDb" className="ml-2 block text-sm text-gray-900">
+        <label htmlFor="useDefaultDb" className="ml-2 block text-sm text-gray-900 dark:text-gray-100">
           Use Default PostgreSQL Database
         </label>
       </div>
@@ -166,32 +166,34 @@ export default function SettingsModal({ isOpen, onClose, onSave, initialSettings
       {useDefaultDb ? (
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
               Database Name
             </label>
             <input
               type="text"
               value={DEFAULT_DB_NAME}
               disabled
-              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm bg-gray-100"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm 
+                bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-300"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
               Connection URI
             </label>
             <input
               type="text"
               value={MASKED_DB_URI}
               disabled
-              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm bg-gray-100"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm 
+                bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-300"
             />
           </div>
         </div>
       ) : (
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
               MySQL Connection Details
             </label>
             <div className="grid grid-cols-2 gap-4">
@@ -201,7 +203,9 @@ export default function SettingsModal({ isOpen, onClose, onSave, initialSettings
                   placeholder="Username"
                   value={mysqlSettings.username}
                   onChange={(e) => setMysqlSettings({...mysqlSettings, username: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md
+                    bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100
+                    placeholder-gray-500 dark:placeholder-gray-400"
                 />
               </div>
               <div>
@@ -210,7 +214,9 @@ export default function SettingsModal({ isOpen, onClose, onSave, initialSettings
                   placeholder="Password"
                   value={mysqlSettings.password}
                   onChange={(e) => setMysqlSettings({...mysqlSettings, password: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md
+                    bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100
+                    placeholder-gray-500 dark:placeholder-gray-400"
                 />
               </div>
               <div>
@@ -219,7 +225,9 @@ export default function SettingsModal({ isOpen, onClose, onSave, initialSettings
                   placeholder="Host"
                   value={mysqlSettings.host}
                   onChange={(e) => setMysqlSettings({...mysqlSettings, host: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md
+                    bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100
+                    placeholder-gray-500 dark:placeholder-gray-400"
                 />
               </div>
               <div>
@@ -228,7 +236,9 @@ export default function SettingsModal({ isOpen, onClose, onSave, initialSettings
                   placeholder="Port"
                   value={mysqlSettings.port}
                   onChange={(e) => setMysqlSettings({...mysqlSettings, port: parseInt(e.target.value)})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md
+                    bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100
+                    placeholder-gray-500 dark:placeholder-gray-400"
                 />
               </div>
               <div className="col-span-2">
@@ -237,7 +247,9 @@ export default function SettingsModal({ isOpen, onClose, onSave, initialSettings
                   placeholder="Database Name"
                   value={mysqlSettings.database}
                   onChange={(e) => setMysqlSettings({...mysqlSettings, database: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md
+                    bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100
+                    placeholder-gray-500 dark:placeholder-gray-400"
                 />
               </div>
             </div>
@@ -250,19 +262,23 @@ export default function SettingsModal({ isOpen, onClose, onSave, initialSettings
           type="button"
           onClick={testConnection}
           disabled={isTestingConnection}
-          className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 disabled:opacity-50"
+          className="px-4 py-2 text-sm font-medium text-white 
+            bg-blue-600 dark:bg-blue-700 rounded-md 
+            hover:bg-blue-700 dark:hover:bg-blue-600 
+            disabled:opacity-50 disabled:cursor-not-allowed
+            transition-colors duration-200"
         >
           {isTestingConnection ? 'Testing...' : 'Test Connection'}
         </button>
       </div>
 
       {connectionStatus === 'error' && (
-        <div className="mt-1 text-sm text-red-600">
+        <div className="mt-1 text-sm text-red-600 dark:text-red-400">
           {errorMessage}
         </div>
       )}
       {connectionStatus === 'success' && (
-        <div className="mt-1 text-sm text-green-600">
+        <div className="mt-1 text-sm text-green-600 dark:text-green-400">
           Connection successful!
         </div>
       )}
@@ -270,98 +286,183 @@ export default function SettingsModal({ isOpen, onClose, onSave, initialSettings
   );
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg shadow-xl w-full max-w-md mx-4">
-        <div className="flex items-center justify-between p-4 border-b border-gray-200">
+    <div className="fixed inset-0 bg-black/50 dark:bg-black/70 flex items-center justify-center z-50">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-md mx-4">
+        {/* Header */}
+        <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
           <div className="flex items-center gap-2">
-            <SettingsIcon className="w-5 h-5 text-blue-600" />
-            <h2 className="text-lg font-semibold text-gray-900">Settings</h2>
+            <SettingsIcon className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Settings</h2>
           </div>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-500 transition-colors"
+            className="text-gray-400 dark:text-gray-500 hover:text-gray-500 dark:hover:text-gray-400 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="border-b border-gray-200">
-          <nav className="flex -mb-px" aria-label="Tabs">
-            <button
-              onClick={() => setActiveTab('database')}
-              className={`w-1/2 py-4 px-1 text-center border-b-2 font-medium text-sm ${activeTab === 'database'
-                ? 'border-blue-500 text-blue-600'
-                : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-                }`}
-            >
-              <div className="flex items-center justify-center gap-2">
-                <Database className="w-4 h-4" />
-                Database
-              </div>
-            </button>
-            <button
-              onClick={() => setActiveTab('ai')}
-              className={`w-1/2 py-4 px-1 text-center border-b-2 font-medium text-sm ${activeTab === 'ai'
-                ? 'border-blue-500 text-blue-600'
-                : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-                }`}
-            >
-              <div className="flex items-center justify-center gap-2">
-                <Bot className="w-4 h-4" />
-                AI Model
-              </div>
-            </button>
-          </nav>
-        </div>
-
+        {/* Form content */}
         <form onSubmit={handleSubmit} className="p-4">
-          {activeTab === 'database' && renderDatabaseForm()}
-
-          {activeTab === 'ai' && (
+          {activeTab === 'database' && (
             <div className="space-y-4">
-              <div>
-                <label htmlFor="aiModel" className="block text-sm font-medium text-gray-700 mb-1">
-                  AI Model
+              <div className="flex items-center mb-4">
+                <input
+                  type="checkbox"
+                  id="useDefaultDb"
+                  checked={useDefaultDb}
+                  onChange={(e) => handleUseDefaultDb(e.target.checked)}
+                  className="h-4 w-4 text-blue-600 focus:ring-blue-500 dark:focus:ring-blue-400 
+                    border-gray-300 dark:border-gray-600 rounded"
+                />
+                <label htmlFor="useDefaultDb" className="ml-2 block text-sm text-gray-900 dark:text-gray-100">
+                  Use Default PostgreSQL Database
                 </label>
-                <div className="relative">
-                  <select
-                    id="aiModel"
-                    value={aiModel}
-                    onChange={(e) => setAiModel(e.target.value as 'openai' | 'claude')}
-                    className="w-full px-3 py-2 pl-10 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 appearance-none bg-white"
-                  >
-                    <option value="openai">Gemini (Default)</option>
-                    <option value="claude">Claude</option>
-                  </select>
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    {aiModel === 'openai' ? (
-                      <Sparkles className="w-4 h-4 text-green-600" />
-                    ) : (
-                      <Brain className="w-4 h-4 text-purple-600" />
-                    )}
+              </div>
+
+              {useDefaultDb ? (
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                      Database Name
+                    </label>
+                    <input
+                      type="text"
+                      value={DEFAULT_DB_NAME}
+                      disabled
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm 
+                        bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-300"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                      Connection URI
+                    </label>
+                    <input
+                      type="text"
+                      value={MASKED_DB_URI}
+                      disabled
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm 
+                        bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-300"
+                    />
                   </div>
                 </div>
-                <p className="mt-2 text-sm text-gray-500">
-                  Select the AI model that will process your database queries
-                </p>
+              ) : (
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                      MySQL Connection Details
+                    </label>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <input
+                          type="text"
+                          placeholder="Username"
+                          value={mysqlSettings.username}
+                          onChange={(e) => setMysqlSettings({...mysqlSettings, username: e.target.value})}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md
+                            bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100
+                            placeholder-gray-500 dark:placeholder-gray-400"
+                        />
+                      </div>
+                      <div>
+                        <input
+                          type="password"
+                          placeholder="Password"
+                          value={mysqlSettings.password}
+                          onChange={(e) => setMysqlSettings({...mysqlSettings, password: e.target.value})}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md
+                            bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100
+                            placeholder-gray-500 dark:placeholder-gray-400"
+                        />
+                      </div>
+                      <div>
+                        <input
+                          type="text"
+                          placeholder="Host"
+                          value={mysqlSettings.host}
+                          onChange={(e) => setMysqlSettings({...mysqlSettings, host: e.target.value})}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md
+                            bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100
+                            placeholder-gray-500 dark:placeholder-gray-400"
+                        />
+                      </div>
+                      <div>
+                        <input
+                          type="number"
+                          placeholder="Port"
+                          value={mysqlSettings.port}
+                          onChange={(e) => setMysqlSettings({...mysqlSettings, port: parseInt(e.target.value)})}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md
+                            bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100
+                            placeholder-gray-500 dark:placeholder-gray-400"
+                        />
+                      </div>
+                      <div className="col-span-2">
+                        <input
+                          type="text"
+                          placeholder="Database Name"
+                          value={mysqlSettings.database}
+                          onChange={(e) => setMysqlSettings({...mysqlSettings, database: e.target.value})}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md
+                            bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100
+                            placeholder-gray-500 dark:placeholder-gray-400"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Test Connection Button */}
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={testConnection}
+                  disabled={isTestingConnection}
+                  className="px-4 py-2 text-sm font-medium text-white 
+                    bg-blue-600 dark:bg-blue-700 rounded-md 
+                    hover:bg-blue-700 dark:hover:bg-blue-600 
+                    disabled:opacity-50 disabled:cursor-not-allowed
+                    transition-colors duration-200"
+                >
+                  {isTestingConnection ? 'Testing...' : 'Test Connection'}
+                </button>
               </div>
+
+              {/* Connection Status Messages */}
+              {connectionStatus === 'error' && (
+                <div className="mt-1 text-sm text-red-600 dark:text-red-400">
+                  {errorMessage}
+                </div>
+              )}
+              {connectionStatus === 'success' && (
+                <div className="mt-1 text-sm text-green-600 dark:text-green-400">
+                  Connection successful!
+                </div>
+              )}
             </div>
           )}
 
-          <div className="mt-6 flex justify-end gap-3">
+          {/* Action Buttons */}
+          <div className="flex justify-end gap-3 mt-6">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+              className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 
+                bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 
+                rounded-md hover:bg-gray-50 dark:hover:bg-gray-600
+                transition-colors duration-200"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={!useDefaultDb && connectionStatus !== 'success'}
-              className={`px-4 py-2 text-sm font-medium text-white border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 ${useDefaultDb || connectionStatus === 'success'
-                ? 'bg-blue-600 hover:bg-blue-700 focus:ring-blue-500'
-                : 'bg-gray-400 cursor-not-allowed'
+              className={`px-4 py-2 text-sm font-medium text-white rounded-md transition-colors duration-200
+                ${useDefaultDb || connectionStatus === 'success'
+                  ? 'bg-blue-600 dark:bg-blue-700 hover:bg-blue-700 dark:hover:bg-blue-600'
+                  : 'bg-gray-400 dark:bg-gray-600 cursor-not-allowed'
                 }`}
             >
               Save Changes

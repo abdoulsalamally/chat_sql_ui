@@ -1,13 +1,19 @@
 import { Routes, Route } from 'react-router-dom';
+import { useDarkMode } from './hooks/useDarkMode';
 import LandingPage from './pages/LandingPage';
 import ChatPage from './pages/ChatPage';
 
 function App() {
+  useDarkMode();
+
   return (
-    <Routes>
-      <Route path="/" element={<LandingPage />} />
-      <Route path="/chat" element={<ChatPage />} />
-    </Routes>
+    // Changed to make sure the background color is applied and fills the viewport
+    <div className="min-h-screen min-w-full bg-white dark:bg-dark-primary transition-colors">
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/chat" element={<ChatPage />} />
+      </Routes>
+    </div>
   );
 }
 

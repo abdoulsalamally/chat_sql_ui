@@ -11,7 +11,6 @@ interface NavbarProps {
 }
 
 export default function Navbar({ showSettings, onSettingsClick, settingsStatus }: NavbarProps) {
-  // Add this function to get database name
   const getStoredDbName = () => {
     try {
       const stored = localStorage.getItem('DbSettings');
@@ -26,20 +25,23 @@ export default function Navbar({ showSettings, onSettingsClick, settingsStatus }
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-md z-50 border-b border-gray-200">
+    <header className="fixed top-0 left-0 right-0 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4">
-          <Link to="/" className="flex items-center gap-2">
-            <BotMessageSquare className="w-6 h-6 text-blue-600" />
-            <span className="text-xl font-bold text-gray-900">Agentic SQL</span>
+          <Link to="/" className="flex items-center gap-2 group">
+            <BotMessageSquare className="w-6 h-6 text-blue-600 dark:text-blue-400 group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors" />
+            <span className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-300 transition-colors">
+              Agentic SQL
+            </span>
           </Link>
 
-          {/* Add the connection badge */}
+          {/* Connection badge with improved dark mode */}
           {settingsStatus?.hasDbUri && (
             <div className="absolute left-1/2 transform -translate-x-1/2 flex items-center gap-2">
-              <div className="flex items-center gap-2 px-3 py-1.5 bg-green-50 border border-green-200 rounded-full">
-                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                <span className="text-sm text-green-700">
+              <div className="flex items-center gap-2 px-3 py-1.5 bg-green-50 dark:bg-green-900/30 
+                border border-green-200 dark:border-green-800 rounded-full shadow-sm">
+                <div className="w-2 h-2 bg-green-400 dark:bg-green-500 rounded-full animate-pulse" />
+                <span className="text-sm text-green-700 dark:text-green-400 font-medium">
                   Connected to {getStoredDbName()}
                 </span>
               </div>
@@ -53,9 +55,15 @@ export default function Navbar({ showSettings, onSettingsClick, settingsStatus }
                   onClick={onSettingsClick}
                   onMouseEnter={() => !settingsStatus?.hasDbUri}
                   onMouseLeave={() => !settingsStatus?.hasDbUri}
-                  className={`flex items-center gap-2 px-3 py-2 text-sm font-medium bg-white border rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 ${settingsStatus?.hasDbUri
-                      ? 'text-gray-700 border-gray-300 hover:bg-gray-50'
-                      : 'text-red-600 border-red-300 hover:bg-red-50'
+                  className={`flex items-center gap-2 px-3 py-2 text-sm font-medium 
+                    rounded-md transition-all duration-200 
+                    focus:outline-none focus:ring-2 focus:ring-offset-2 
+                    ${
+                      settingsStatus?.hasDbUri
+                        ? 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 border border-gray-300 dark:border-gray-600 ' +
+                          'hover:bg-gray-50 dark:hover:bg-gray-600 focus:ring-blue-500 dark:focus:ring-blue-400'
+                        : 'bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 border border-red-300 dark:border-red-800 ' +
+                          'hover:bg-red-100 dark:hover:bg-red-900/50 focus:ring-red-500 dark:focus:ring-red-400'
                     }`}
                 >
                   <SettingsIcon className="w-4 h-4" />
@@ -63,21 +71,43 @@ export default function Navbar({ showSettings, onSettingsClick, settingsStatus }
                 </button>
 
                 {settingsStatus?.showTooltip && !settingsStatus?.hasDbUri && (
-                  <div className="absolute right-0 mt-2 w-64 px-4 py-2 bg-red-100 text-red-700 text-sm rounded-md shadow-lg z-50 border border-red-200">
+                  <div className="absolute right-0 mt-2 w-64 px-4 py-2 
+                    bg-red-50 dark:bg-red-900/30 
+                    text-red-700 dark:text-red-400 
+                    text-sm rounded-md shadow-lg z-50 
+                    border border-red-200 dark:border-red-800">
                     Please configure your database settings to start querying
-                    <div className="absolute -top-2 right-4 w-4 h-4 bg-red-100 border-t border-l border-red-200 transform rotate-45"></div>
+                    <div className="absolute -top-2 right-4 w-4 h-4 
+                      bg-red-50 dark:bg-red-900/30 
+                      border-t border-l border-red-200 dark:border-red-800 
+                      transform rotate-45">
+                    </div>
                   </div>
                 )}
               </div>
             </div>
           ) : (
             <nav className="hidden md:flex items-center gap-8">
-              <a href="#features" className="text-gray-600 hover:text-gray-900">Features</a>
-              <a href="#product" className="text-gray-600 hover:text-gray-900">Product</a>
-              <a href="#contact" className="text-gray-600 hover:text-gray-900">Contact</a>
+              <a href="#features" 
+                className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white 
+                  font-medium transition-colors">
+                Features
+              </a>
+              <a href="#product" 
+                className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white 
+                  font-medium transition-colors">
+                Product
+              </a>
+              <a href="#contact" 
+                className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white 
+                  font-medium transition-colors">
+                Contact
+              </a>
               <Link
                 to="/chat"
-                className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                className="bg-blue-600 dark:bg-blue-700 text-white px-4 py-2 rounded-lg 
+                  hover:bg-blue-700 dark:hover:bg-blue-600 
+                  transition-colors shadow-sm hover:shadow-md"
               >
                 Launch App
               </Link>

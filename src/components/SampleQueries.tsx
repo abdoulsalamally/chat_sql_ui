@@ -1,23 +1,46 @@
-import { Sparkles } from 'lucide-react';
+import { Sparkles, AlertCircle, Loader } from 'lucide-react';
 
 interface SampleQueriesProps {
   queries: string[];
   onQueryClick: (query: string) => void;
+  isLoading?: boolean;
+  error?: string;
 }
 
-const sampleQueries = [
-  { emoji: '🔥', query: "Donne moi le rapport de ses cras de ABDOUL Salam Ally dans le moi de Mai 2025" },
-  { emoji: '🎶', query: "Donne moi la liste des employés qui sont activé avec leurs noms avec le nombre de leurs cras dans le moi du Mai 2025" },
-  { emoji: '🕵️‍♂️', query: "Combien des absences avons nous pour le moi de Mai 2025 pour chaque employé et donner aussi leur noms" },
-];
+export default function SampleQueries({ 
+  queries, 
+  onQueryClick, 
+  isLoading = false,
+  error 
+}: SampleQueriesProps) {
+  if (error) {
+    return (
+      <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 rounded-lg">
+        <div className="flex items-center gap-2 text-red-600 dark:text-red-400">
+          <AlertCircle className="w-5 h-5" />
+          <span className="text-sm font-medium">Failed to load sample queries: {error}</span>
+        </div>
+      </div>
+    );
+  }
 
+  if (isLoading) {
+    return (
+      <div className="mb-6">
+        <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
+          <Loader className="w-4 h-4 animate-spin" />
+          <span className="text-sm">Loading sample queries...</span>
+        </div>
+      </div>
+    );
+  }
 
-export default function SampleQueries({ queries, onQueryClick }: SampleQueriesProps) {
   if (queries.length === 0) return null;
 
   return (
     <div className="mb-6">
-      <h3 className="text-sm font-medium text-gray-900 mb-3">
+      <h3 className="text-sm font-medium text-gray-900 dark:text-gray-100 mb-3 flex items-center gap-2">
+        <Sparkles className="w-4 h-4 text-blue-600 dark:text-blue-400" />
         Sample queries to get started:
       </h3>
       <div className="flex flex-wrap gap-2">
@@ -25,7 +48,11 @@ export default function SampleQueries({ queries, onQueryClick }: SampleQueriesPr
           <button
             key={index}
             onClick={() => onQueryClick(query)}
-            className="text-sm bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full transition-colors duration-200"
+            className="text-sm bg-gray-100 dark:bg-gray-800 
+              hover:bg-gray-200 dark:hover:bg-gray-700 
+              text-gray-700 dark:text-gray-300 
+              px-3 py-1.5 rounded-full 
+              transition-colors duration-200"
           >
             {query}
           </button>

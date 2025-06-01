@@ -69,52 +69,54 @@ export default function DatabaseSidebar({ dbUri }: DatabaseSidebarProps) {
   
 
   return (
-    <div className="w-64 bg-gray-50 border-r border-gray-200 h-full overflow-y-auto">
-      {/* Title section remains the same */}
-      <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-4">
+    <div className="w-64 bg-gray-50 dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 h-full overflow-y-auto">
+      {/* Title section */}
+      <div className="bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-700 dark:to-blue-800 p-4">
         <h2 className="text-white font-medium text-lg">Database Explorer</h2>
-        <p className="text-blue-100 text-sm mt-1">
+        <p className="text-blue-100 dark:text-blue-200 text-sm mt-1">
           {typeof dbUri === 'string' ? 'PostgreSQL' : 'MySQL'} Connection
         </p>
       </div>
 
       <div className="p-4">
         <div 
-          className="flex items-center justify-between cursor-pointer hover:bg-gray-100 p-2 rounded-lg"
+          className="flex items-center justify-between cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 p-2 rounded-lg"
           onClick={() => setIsExpanded(!isExpanded)}
         >
           <div className="flex items-center gap-2">
-            <Database className="w-5 h-5 text-blue-600" />
-            <span className="font-medium text-gray-700">
+            <Database className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            <span className="font-medium text-gray-700 dark:text-gray-200">
               DB Tables
-              <span className="ml-2 text-sm text-gray-500">
+              <span className="ml-2 text-sm text-gray-500 dark:text-gray-400">
                 ({isLoading ? '...' : tables.length})
               </span>
             </span>
           </div>
           {isExpanded ? (
-            <ChevronDown className="w-4 h-4 text-gray-400" />
+            <ChevronDown className="w-4 h-4 text-gray-400 dark:text-gray-500" />
           ) : (
-            <ChevronRight className="w-4 h-4 text-gray-400" />
+            <ChevronRight className="w-4 h-4 text-gray-400 dark:text-gray-500" />
           )}
         </div>
 
         {isExpanded && (
           <div className="mt-2 space-y-1">
             {isLoading ? (
-              <div className="flex items-center gap-2 p-2 text-sm text-gray-500">
-                <div className="animate-spin w-4 h-4 border-2 border-blue-600 border-t-transparent rounded-full" />
+              <div className="flex items-center gap-2 p-2 text-sm text-gray-500 dark:text-gray-400">
+                <div className="animate-spin w-4 h-4 border-2 border-blue-600 dark:border-blue-400 border-t-transparent rounded-full" />
                 Loading tables...
               </div>
             ) : tables.length === 0 ? (
-              <div className="p-2 text-sm text-gray-500">No tables found</div>
+              <div className="p-2 text-sm text-gray-500 dark:text-gray-400">No tables found</div>
             ) : (
               tables.map((table) => (
                 <div
                   key={table}
-                  className="flex items-center gap-2 p-2 text-sm text-gray-600 hover:bg-gray-100 rounded-lg cursor-pointer group"
+                  className="flex items-center gap-2 p-2 text-sm text-gray-600 dark:text-gray-300 
+                    hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg cursor-pointer group"
                 >
-                  <Table2 className="w-4 h-4 text-gray-400 group-hover:text-blue-600" />
+                  <Table2 className="w-4 h-4 text-gray-400 dark:text-gray-500 
+                    group-hover:text-blue-600 dark:group-hover:text-blue-400" />
                   {table}
                 </div>
               ))

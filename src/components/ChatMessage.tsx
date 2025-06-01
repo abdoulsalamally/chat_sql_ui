@@ -77,109 +77,92 @@ const [audioUrl, setAudioUrl] = React.useState(null);
   };
 
   return (
-    <div className={`flex gap-4 p-4 ${message.role === 'assistant' ? 'bg-gray-50' : ''}`}>
+    <div className={`flex gap-4 p-4 ${message.role === 'assistant' ? 'bg-gray-50 dark:bg-gray-800/50' : ''}`}>
       <div className="flex-shrink-0">
         {message.role === 'user' ? (
-          <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-            <User className="w-5 h-5 text-blue-600" />
+          <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center">
+            <User className="w-5 h-5 text-blue-600 dark:text-blue-400" />
           </div>
         ) : (
-          <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
-            <Bot className="w-5 h-5 text-green-600" />
+          <div className="w-8 h-8 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center">
+            <Bot className="w-5 h-5 text-green-600 dark:text-green-400" />
           </div>
         )}
       </div>
       <div className="flex-1">
         <div className="flex justify-between gap-2 mb-2">
-           <div className="text-sm text-gray-500 mb-1">
-          {message.role === 'user' ? 'You' : 'Assistant'} • {new Date(message.timestamp).toLocaleTimeString()}
-        </div>
+          <div className="text-sm text-gray-500 dark:text-gray-400 mb-1">
+            {message.role === 'user' ? 'You' : 'Assistant'} • {new Date(message.timestamp).toLocaleTimeString()}
+          </div>
 
-        {
-          message.role === "assistant" && message.result.info.natural_response && (
+          {message.role === "assistant" && message.result.info.natural_response && (
             <>
-             <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2">
                 <button
-                onClick={audioUrl ? () => {
-                URL.revokeObjectURL(audioUrl);
-                setAudioUrl(null);
-                setIsLoading(false);
-                } : handleTextToSpeech}
-                disabled={isLoading}
-                className="border border-blue-600 text-blue-600 px-4 py-2 rounded-lg hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                  onClick={audioUrl ? () => {
+                    URL.revokeObjectURL(audioUrl);
+                    setAudioUrl(null);
+                    setIsLoading(false);
+                  } : handleTextToSpeech}
+                  disabled={isLoading}
+                  className="border border-blue-600 dark:border-blue-500 text-blue-600 dark:text-blue-400 
+                    px-4 py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/20 
+                    focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 
+                    disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                 >
-              {audioUrl ? (
-                <>
-                                <Pause className="w-4 h-4" />
-
-                Stop
-                </>
-              ) : (
-                <>
-                <Play className="w-4 h-4" />
-                {isLoading ? 'Loading...' : 'Listen'}
-                </>
-              )}
-              </button>
-              {audioUrl && (
-                <div className="flex items-center gap-1">
-                <div className="w-1 h-4 bg-blue-500 animate-[pulse_1s_ease-in-out_infinite]"></div>
-                <div className="w-1 h-6 bg-blue-500 animate-[pulse_1s_ease-in-out_infinite_0.2s]"></div>
-                <div className="w-1 h-8 bg-blue-500 animate-[pulse_1s_ease-in-out_infinite_0.4s]"></div>
-                <div className="w-1 h-6 bg-blue-500 animate-[pulse_1s_ease-in-out_infinite_0.6s]"></div>
-                <div className="w-1 h-4 bg-blue-500 animate-[pulse_1s_ease-in-out_infinite_0.8s]"></div>
-                </div>
-              )}
-             </div>
-             {audioUrl && (
-               <audio
-               src={audioUrl}
-               autoPlay
-               onEnded={() => {
-                 URL.revokeObjectURL(audioUrl);
-                 setAudioUrl(null);
-                 setIsLoading(false);
-               }}
-               />
-             )}
+                  {audioUrl ? (
+                    <>
+                      <Pause className="w-4 h-4" />
+                      Stop
+                    </>
+                  ) : (
+                    <>
+                      <Play className="w-4 h-4" />
+                      {isLoading ? 'Loading...' : 'Listen'}
+                    </>
+                  )}
+                </button>
+                {audioUrl && (
+                  <div className="flex items-center gap-1">
+                    <div className="w-1 h-4 bg-blue-500 dark:bg-blue-400 animate-[pulse_1s_ease-in-out_infinite]"></div>
+                    <div className="w-1 h-6 bg-blue-500 dark:bg-blue-400 animate-[pulse_1s_ease-in-out_infinite_0.2s]"></div>
+                    <div className="w-1 h-8 bg-blue-500 dark:bg-blue-400 animate-[pulse_1s_ease-in-out_infinite_0.4s]"></div>
+                    <div className="w-1 h-6 bg-blue-500 dark:bg-blue-400 animate-[pulse_1s_ease-in-out_infinite_0.6s]"></div>
+                    <div className="w-1 h-4 bg-blue-500 dark:bg-blue-400 animate-[pulse_1s_ease-in-out_infinite_0.8s]"></div>
+                  </div>
+                )}
+              </div>
             </>
-          )
-        }
+          )}
         </div>
-        <div className="text-gray-900">{message.content}</div>
+        <div className="text-gray-900 dark:text-gray-100">{message.content}</div>
         {message.result && (
           <div className="mt-4 space-y-4">
             {message.result.info.error ? (
-              <div className="text-red-600 bg-red-50 p-3 rounded">
+              <div className="text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 p-3 rounded">
                 Error: {message.result.info.error}
               </div>
             ) : (
               <>
-                
-
-               
-
                 {message.result.info.reasoning && (
-                  <div className="bg-gray-50 p-4 rounded-lg">
+                  <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-lg">
                     <div className="space-y-4">
-
-                     <div className="bg-blue-50 p-4 rounded-lg">
-                    <div className="flex items-start gap-2">
-                      <BotMessageSquare className="w-5 h-5 text-blue-600 mt-0.5"/>
-                  
-                      <div className="flex-1">
-                        <h3 className="font-medium text-blue-900 mb-1">Natural Reply</h3>
-                        <p className="text-blue-800  whitespace-pre-line">{message.result.info.natural_response}</p>
+                      <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+                        <div className="flex items-start gap-2">
+                          <BotMessageSquare className="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5"/>
+                          <div className="flex-1">
+                            <h3 className="font-medium text-blue-900 dark:text-blue-100 mb-1">Natural Reply</h3>
+                            <p className="text-blue-800 dark:text-blue-200 whitespace-pre-line">{message.result.info.natural_response}</p>
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  </div>
 
                       <div>
-                        <h3 className="font-medium text-gray-900 mb-2 flex items-center gap-2">
-                          <ArrowRight className="w-4 h-4 text-gray-600" />
+                        <h3 className="font-medium text-gray-900 dark:text-gray-100 mb-2 flex items-center gap-2">
+                          <ArrowRight className="w-4 h-4 text-gray-600 dark:text-gray-400" />
                           Query Steps
                         </h3>
-                        <ol className="list-decimal list-inside space-y-1 text-gray-700">
+                        <ol className="list-decimal list-inside space-y-1 text-gray-700 dark:text-gray-300">
                           {message.result.info.reasoning.steps.map((step, index) => (
                             <li key={index} className="text-sm">{step}</li>
                           ))}
@@ -187,11 +170,11 @@ const [audioUrl, setAudioUrl] = React.useState(null);
                       </div>
 
                       <div>
-                        <h3 className="font-medium text-gray-900 mb-2 flex items-center gap-2">
-                          <Lightbulb className="w-4 h-4 text-gray-600" />
+                        <h3 className="font-medium text-gray-900 dark:text-gray-100 mb-2 flex items-center gap-2">
+                          <Lightbulb className="w-4 h-4 text-gray-600 dark:text-gray-400" />
                           Optimization Notes
                         </h3>
-                        <ul className="list-disc list-inside space-y-1 text-gray-700">
+                        <ul className="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
                           {message.result.info.reasoning.optimization_notes.map((note, index) => (
                             <li key={index} className="text-sm">{note}</li>
                           ))}
@@ -202,27 +185,28 @@ const [audioUrl, setAudioUrl] = React.useState(null);
                 )}
 
                 {message.result.info.desc && (
-                  <div className="bg-blue-50 p-4 rounded-lg">
+                  <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
                     <div className="flex items-start gap-2">
-                      <Lightbulb className="w-5 h-5 text-blue-600 mt-0.5" />
+                      <Lightbulb className="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5" />
                       <div className="flex-1">
-                        <h3 className="font-medium text-blue-900 mb-1">Query Description</h3>
-                        <p className="text-blue-800">{message.result.info.desc}</p>
+                        <h3 className="font-medium text-blue-900 dark:text-blue-100 mb-1">Query Description</h3>
+                        <p className="text-blue-800 dark:text-blue-200">{message.result.info.desc}</p>
                       </div>
                     </div>
                   </div>
                 )}
 
                  {message.result.info.query && (
-                  <div className="bg-gray-900 p-4 rounded-lg overflow-x-auto">
+                  <div className="bg-gray-900 dark:bg-gray-950 p-4 rounded-lg overflow-x-auto">
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
-                        <Database className="w-4 h-4 text-gray-400" />
-                        <span className="text-gray-400 text-sm font-medium">SQL Query</span>
+                        <Database className="w-4 h-4 text-gray-400 dark:text-gray-500" />
+                        <span className="text-gray-400 dark:text-gray-500 text-sm font-medium">SQL Query</span>
                       </div>
                       <button
                         onClick={() => copyToClipboard(message.result?.info.query!)}
-                        className="flex items-center gap-1 px-2 py-1 text-xs font-medium text-gray-400 hover:text-white bg-gray-800 rounded transition-colors"
+                        className="flex items-center gap-1 px-2 py-1 text-xs font-medium text-gray-400 dark:text-gray-500 
+                          hover:text-white dark:hover:text-gray-300 bg-gray-800 dark:bg-gray-900 rounded transition-colors"
                       >
                         {copied ? (
                           <>
@@ -237,21 +221,24 @@ const [audioUrl, setAudioUrl] = React.useState(null);
                         )}
                       </button>
                     </div>
-                    <pre className="text-green-400 font-mono text-sm whitespace-pre-wrap">{message.result.info.query}</pre>
+                    <pre className="text-green-400 dark:text-green-300 font-mono text-sm whitespace-pre-wrap">
+                      {message.result.info.query}
+                    </pre>
                   </div>
                 )}
 
                 {(message.result.info.tables_used || message.result.info.columns_used) && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {message.result.info.tables_used && (
-                      <div className="bg-gray-50 p-4 rounded-lg">
-                        <h3 className="font-medium text-gray-900 mb-2 flex items-center gap-2">
-                          <Table2 className="w-4 h-4 text-gray-600" />
+                      <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-lg">
+                        <h3 className="font-medium text-gray-900 dark:text-gray-100 mb-2 flex items-center gap-2">
+                          <Table2 className="w-4 h-4 text-gray-600 dark:text-gray-400" />
                           Tables Used
                         </h3>
                         <div className="flex flex-wrap gap-2">
                           {message.result.info.tables_used.map((table) => (
-                            <span key={table} className="px-2 py-1 bg-gray-200 text-gray-700 rounded text-sm">
+                            <span key={table} className="px-2 py-1 bg-gray-200 dark:bg-gray-700 
+                              text-gray-700 dark:text-gray-300 rounded text-sm">
                               {table}
                             </span>
                           ))}
@@ -260,14 +247,15 @@ const [audioUrl, setAudioUrl] = React.useState(null);
                     )}
 
                     {message.result.info.columns_used && (
-                      <div className="bg-gray-50 p-4 rounded-lg">
-                        <h3 className="font-medium text-gray-900 mb-2 flex items-center gap-2">
+                      <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-lg">
+                        <h3 className="font-medium text-gray-900 dark:text-gray-100 mb-2 flex items-center gap-2">
                           <Columns className="w-4 h-4 text-gray-600" />
                           Columns Used
                         </h3>
                         <div className="flex flex-wrap gap-2">
                           {message.result.info.columns_used.map((column) => (
-                            <span key={column} className="px-2 py-1 bg-gray-200 text-gray-700 rounded text-sm">
+                            <span key={column} className="px-2 py-1 bg-gray-200 dark:bg-gray-700 
+                              text-gray-700 dark:text-gray-300 rounded text-sm">
                               {column}
                             </span>
                           ))}
@@ -281,15 +269,18 @@ const [audioUrl, setAudioUrl] = React.useState(null);
                   <div className="space-y-4">
                     <div className="flex justify-end">
                       <button
-                        // 
                         onClick={() => downloadData(message.result?.data || [], 'query_results')}
-                        className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                        className="flex items-center gap-2 px-3 py-2 text-sm font-medium 
+                          text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 
+                          border border-gray-300 dark:border-gray-600 rounded-md 
+                          hover:bg-gray-50 dark:hover:bg-gray-700 
+                          focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 
+                          dark:focus:ring-offset-gray-800"
                       >
                         <Download className="w-4 h-4" />
                         Download CSV
                       </button>
                     </div>
-                    {/* <DataTable data={message.result.data} columns={message.result.info.columns} /> */}
                     <DataVisualization data={message.result.data} />
                   </div>
                 )}
