@@ -47,7 +47,7 @@ const [audioUrl, setAudioUrl] = React.useState(null);
   };
 
   const handleTextToSpeech = async () => {
-    if (!message.result?.info.natural_response) return;
+    if (!message?.result?.info?.natural_response) return;
     
     setIsLoading(true);
     try {
@@ -57,7 +57,7 @@ const [audioUrl, setAudioUrl] = React.useState(null);
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          text: message.result.info.natural_response
+          text: message?.result?.info?.natural_response
         }),
       });
 
@@ -99,7 +99,7 @@ const [audioUrl, setAudioUrl] = React.useState(null);
             {message.role === 'user' ? 'You' : 'Assistant'} • {new Date(message.timestamp).toLocaleTimeString()}
           </div>
 
-          {message.role === "assistant" && message.result.info.natural_response && (
+          {message.role === "assistant" && message?.result?.info?.natural_response && (
             <>
               <div className="flex items-center gap-2">
                 <button
@@ -156,7 +156,7 @@ const [audioUrl, setAudioUrl] = React.useState(null);
                           <BotMessageSquare className="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5"/>
                           <div className="flex-1">
                             <h3 className="font-medium text-blue-900 dark:text-blue-100 mb-1">Natural Reply</h3>
-                            <p className="text-blue-800 dark:text-blue-200 whitespace-pre-line">{message.result.info.natural_response}</p>
+                            <p className="text-blue-800 dark:text-blue-200 whitespace-pre-line">{message?.result?.info?.natural_response}</p>
                           </div>
                         </div>
                       </div>
