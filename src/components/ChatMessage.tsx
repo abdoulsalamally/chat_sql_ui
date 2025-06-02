@@ -9,8 +9,10 @@ interface ChatMessageProps {
 
 export default function ChatMessage({ message }: ChatMessageProps) {
   const [copied, setCopied] = React.useState(false);
-  const [isLoading,setIsLoading] = React.useState(false);
-const [audioUrl, setAudioUrl] = React.useState(null);
+  const [isLoading, setIsLoading] = React.useState(false);
+  const [audioUrl, setAudioUrl] = React.useState<string | null>(null);
+  const [audioElement, setAudioElement] = React.useState<HTMLAudioElement | null>(null);
+
   console.log('Rendering ChatMessage:', message.id, message.role, message.content);
   
 
@@ -46,6 +48,19 @@ const [audioUrl, setAudioUrl] = React.useState(null);
     document.body.removeChild(link);
   };
 
+  // Cleanup function for audio resources
+  React.useEffect(() => {
+    return () => {
+      if (audioUrl) {
+        URL.revokeObjectURL(audioUrl);
+      }
+      if (audioElement) {
+        audioElement.pause();
+        audioElement.src = '';
+      }
+    };
+  }, []);
+
   const handleTextToSpeech = async () => {
     if (!message?.result?.info?.natural_response) return;
     
@@ -66,13 +81,37 @@ const [audioUrl, setAudioUrl] = React.useState(null);
       }
 
       const audioBlob = await response.blob();
-      const audioUrl = URL.createObjectURL(audioBlob);
-      setAudioUrl(audioUrl);
+      const url = URL.createObjectURL(audioBlob);
+      const audio = new Audio(url);
+      
+      audio.onended = () => {
+        setAudioUrl(null);
+        setAudioElement(null);
+        URL.revokeObjectURL(url);
+      };
+
+      setAudioUrl(url);
+      setAudioElement(audio);
+      audio.play().catch(error => {
+        console.error('Audio playback failed:', error);
+      });
 
     } catch (error) {
       console.error('Text-to-speech error:', error);
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleAudioToggle = () => {
+    if (audioElement && audioUrl) {
+      audioElement.pause();
+      audioElement.src = '';
+      URL.revokeObjectURL(audioUrl);
+      setAudioUrl(null);
+      setAudioElement(null);
+    } else {
+      handleTextToSpeech();
     }
   };
 
@@ -103,11 +142,7 @@ const [audioUrl, setAudioUrl] = React.useState(null);
             <>
               <div className="flex items-center gap-2">
                 <button
-                  onClick={audioUrl ? () => {
-                    URL.revokeObjectURL(audioUrl);
-                    setAudioUrl(null);
-                    setIsLoading(false);
-                  } : handleTextToSpeech}
+                  onClick={handleAudioToggle}
                   disabled={isLoading}
                   className="border border-blue-600 dark:border-blue-500 text-blue-600 dark:text-blue-400 
                     px-4 py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/20 
