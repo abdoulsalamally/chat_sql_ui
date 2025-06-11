@@ -145,7 +145,7 @@ function ChatPage() {
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
-        content: 'Here are the results of your query:',
+        content: t('chat.messages.welcomeResponse'),
         timestamp: new Date(),
         result: result,
       };
