@@ -2,12 +2,14 @@ import React from 'react';
 import { Message } from '../types';
 import { User, Bot, Database, ArrowRight, Lightbulb, Table2, Columns, Copy, Download, Check, BotMessageSquare, Play, Pause } from 'lucide-react';
 import DataVisualization from './DataVisualization';
+import { useTranslation } from 'react-i18next';
 
 interface ChatMessageProps {
   message: Message;
 }
 
 export default function ChatMessage({ message }: ChatMessageProps) {
+  const { t } = useTranslation();
   const [copied, setCopied] = React.useState(false);
   const [isLoading, setIsLoading] = React.useState(false);
   const [audioUrl, setAudioUrl] = React.useState<string | null>(null);
@@ -117,10 +119,10 @@ export default function ChatMessage({ message }: ChatMessageProps) {
 
   return (
     <div className={`flex gap-4 p-4 overflow-y-auto
-    scrollbar-thin scrollbar-thumb-gray-300 dark:scrollbar-thumb-gray-600 
-    scrollbar-track-gray-100 dark:scrollbar-track-gray-800/50
-    hover:scrollbar-thumb-gray-400 dark:hover:scrollbar-thumb-gray-500
-    ${message.role === 'assistant' ? 'bg-gray-50 dark:bg-gray-800/50' : ''}`}>
+      scrollbar-thin scrollbar-thumb-gray-300 dark:scrollbar-thumb-gray-600 
+      scrollbar-track-gray-100 dark:scrollbar-track-gray-800/50
+      hover:scrollbar-thumb-gray-400 dark:hover:scrollbar-thumb-gray-500
+      ${message.role === 'assistant' ? 'bg-gray-50 dark:bg-gray-800/50' : ''}`}>
       <div className="flex-shrink-0">
         {message.role === 'user' ? (
           <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center">
@@ -135,54 +137,54 @@ export default function ChatMessage({ message }: ChatMessageProps) {
       <div className="flex-1">
         <div className="flex justify-between gap-2 mb-2">
           <div className="text-sm text-gray-500 dark:text-gray-400 mb-1">
-            {message.role === 'user' ? 'You' : 'Assistant'} • {new Date(message.timestamp).toLocaleTimeString()}
+            {t(`chat.message.roles.${message.role}`)} • {new Date(message.timestamp).toLocaleTimeString()}
           </div>
 
           {message.role === "assistant" && message?.result?.info?.natural_response && (
-            <>
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={handleAudioToggle}
-                  disabled={isLoading}
-                  className="border border-blue-600 dark:border-blue-500 text-blue-600 dark:text-blue-400 
-                    px-4 py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/20 
-                    focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 
-                    disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
-                >
-                  {audioUrl ? (
-                    <>
-                      <Pause className="w-4 h-4" />
-                      Stop
-                    </>
-                  ) : (
-                    <>
-                      <Play className="w-4 h-4" />
-                      {isLoading ? 'Loading...' : 'Listen'}
-                    </>
-                  )}
-                </button>
-                {audioUrl && (
-                  <div className="flex items-center gap-1">
-                    <div className="w-1 h-4 bg-blue-500 dark:bg-blue-400 animate-[pulse_1s_ease-in-out_infinite]"></div>
-                    <div className="w-1 h-6 bg-blue-500 dark:bg-blue-400 animate-[pulse_1s_ease-in-out_infinite_0.2s]"></div>
-                    <div className="w-1 h-8 bg-blue-500 dark:bg-blue-400 animate-[pulse_1s_ease-in-out_infinite_0.4s]"></div>
-                    <div className="w-1 h-6 bg-blue-500 dark:bg-blue-400 animate-[pulse_1s_ease-in-out_infinite_0.6s]"></div>
-                    <div className="w-1 h-4 bg-blue-500 dark:bg-blue-400 animate-[pulse_1s_ease-in-out_infinite_0.8s]"></div>
-                  </div>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={handleAudioToggle}
+                disabled={isLoading}
+                className="border border-blue-600 dark:border-blue-500 text-blue-600 dark:text-blue-400 
+                  px-4 py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/20 
+                  focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 
+                  disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              >
+                {audioUrl ? (
+                  <>
+                    <Pause className="w-4 h-4" />
+                    {t('chat.message.audio.stop')}
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-4 h-4" />
+                    {isLoading ? t('chat.message.audio.loading') : t('chat.message.audio.listen')}
+                  </>
                 )}
-              </div>
-            </>
+              </button>
+              {audioUrl && (
+                <div className="flex items-center gap-1">
+                  <div className="w-1 h-4 bg-blue-500 dark:bg-blue-400 animate-[pulse_1s_ease-in-out_infinite]"></div>
+                  <div className="w-1 h-6 bg-blue-500 dark:bg-blue-400 animate-[pulse_1s_ease-in-out_infinite_0.2s]"></div>
+                  <div className="w-1 h-8 bg-blue-500 dark:bg-blue-400 animate-[pulse_1s_ease-in-out_infinite_0.4s]"></div>
+                  <div className="w-1 h-6 bg-blue-500 dark:bg-blue-400 animate-[pulse_1s_ease-in-out_infinite_0.6s]"></div>
+                  <div className="w-1 h-4 bg-blue-500 dark:bg-blue-400 animate-[pulse_1s_ease-in-out_infinite_0.8s]"></div>
+                </div>
+              )}
+            </div>
           )}
         </div>
         <div className="text-gray-900 dark:text-gray-100">{message.content}</div>
+        
         {message.result && (
           <div className="mt-4 space-y-4">
             {message.result.info.error ? (
               <div className="text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 p-3 rounded">
-                Error: {message.result.info.error}
+                {t('chat.message.query.error', { message: message.result.info.error })}
               </div>
             ) : (
               <>
+                {/* Natural Reply Section */}
                 {message.result.info.reasoning && (
                   <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-lg">
                     <div className="space-y-4">
@@ -190,16 +192,21 @@ export default function ChatMessage({ message }: ChatMessageProps) {
                         <div className="flex items-start gap-2">
                           <BotMessageSquare className="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5"/>
                           <div className="flex-1">
-                            <h3 className="font-medium text-blue-900 dark:text-blue-100 mb-1">Natural Reply</h3>
-                            <p className="text-blue-800 dark:text-blue-200 whitespace-pre-line">{message?.result?.info?.natural_response}</p>
+                            <h3 className="font-medium text-blue-900 dark:text-blue-100 mb-1">
+                              {t('chat.message.query.naturalReply')}
+                            </h3>
+                            <p className="text-blue-800 dark:text-blue-200 whitespace-pre-line">
+                              {message?.result?.info?.natural_response}
+                            </p>
                           </div>
                         </div>
                       </div>
 
+                      {/* Query Steps */}
                       <div>
                         <h3 className="font-medium text-gray-900 dark:text-gray-100 mb-2 flex items-center gap-2">
                           <ArrowRight className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-                          Query Steps
+                          {t('chat.message.query.querySteps')}
                         </h3>
                         <ol className="list-decimal list-inside space-y-1 text-gray-700 dark:text-gray-300">
                           {message.result.info.reasoning.steps.map((step, index) => (
@@ -208,10 +215,11 @@ export default function ChatMessage({ message }: ChatMessageProps) {
                         </ol>
                       </div>
 
+                      {/* Optimization Notes */}
                       <div>
                         <h3 className="font-medium text-gray-900 dark:text-gray-100 mb-2 flex items-center gap-2">
                           <Lightbulb className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-                          Optimization Notes
+                          {t('chat.message.query.optimizationNotes')}
                         </h3>
                         <ul className="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
                           {message.result.info.reasoning.optimization_notes.map((note, index) => (
@@ -320,7 +328,7 @@ export default function ChatMessage({ message }: ChatMessageProps) {
                           dark:focus:ring-offset-gray-800"
                       >
                         <Download className="w-4 h-4" />
-                        Download CSV
+                        {t('chat.message.query.download')}
                       </button>
                     </div>
                     <DataVisualization data={message.result.data} />

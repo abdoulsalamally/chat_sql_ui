@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Sparkles, AlertCircle, Loader } from 'lucide-react';
 
 interface SampleQueriesProps {
@@ -13,12 +14,16 @@ export default function SampleQueries({
   isLoading = false,
   error 
 }: SampleQueriesProps) {
+  const { t } = useTranslation();
+
   if (error) {
     return (
       <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 rounded-lg">
         <div className="flex items-center gap-2 text-red-600 dark:text-red-400">
           <AlertCircle className="w-5 h-5" />
-          <span className="text-sm font-medium">Failed to load sample queries: {error}</span>
+          <span className="text-sm font-medium">
+            {t('sampleQueries.error', { message: error })}
+          </span>
         </div>
       </div>
     );
@@ -29,7 +34,7 @@ export default function SampleQueries({
       <div className="mb-6">
         <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
           <Loader className="w-4 h-4 animate-spin" />
-          <span className="text-sm">Loading sample queries...</span>
+          <span className="text-sm">{t('sampleQueries.loading')}</span>
         </div>
       </div>
     );
@@ -41,7 +46,7 @@ export default function SampleQueries({
     <div className="mb-6">
       <h3 className="text-sm font-medium text-gray-900 dark:text-gray-100 mb-3 flex items-center gap-2">
         <Sparkles className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-        Sample queries to get started:
+        {t('sampleQueries.title')}
       </h3>
       <div className="flex flex-wrap gap-2">
         {queries.map((query, index) => (

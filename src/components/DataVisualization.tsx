@@ -12,6 +12,7 @@ import {
 } from 'chart.js';
 import { Bar, Line, Pie } from 'react-chartjs-2';
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 ChartJS.register(
 	CategoryScale,
@@ -30,6 +31,7 @@ interface DataVisualizationProps {
 }
 
 export default function DataVisualization({ data }: DataVisualizationProps) {
+	const { t } = useTranslation();
 	// Add dark mode detection
 	const isDarkMode = document.documentElement.classList.contains('dark');
 
@@ -43,7 +45,7 @@ export default function DataVisualization({ data }: DataVisualizationProps) {
 	if (!data?.length || !Array.isArray(data))
 		return (
 			<div className='text-red-500 dark:text-red-400 p-4 bg-red-50 dark:bg-red-900/20 rounded'>
-				Sorry no relevant data found for visualization
+				{t('visualization.errors.noData')}
 			</div>
 		);
 
@@ -101,9 +103,11 @@ export default function DataVisualization({ data }: DataVisualizationProps) {
 				},
 				title: {
 					display: true,
-					text: `${categoryField
-						.replace(/_/g, ' ')
-						.replace(/\b\w/g, (l) => l.toUpperCase())} Analysis`,
+					text: t('visualization.analysis.title', {
+						field: categoryField
+							.replace(/_/g, ' ')
+							.replace(/\b\w/g, (l) => l.toUpperCase())
+					}),
 					color: isDarkMode ? '#e5e7eb' : '#111827',
 					font: {
 						size: 16,
@@ -194,7 +198,7 @@ export default function DataVisualization({ data }: DataVisualizationProps) {
 			<div className='h-[400px] mt-4'>
 				{chartData.datasets.length === 0 ? (
 					<div className='flex items-center justify-center h-full text-gray-500 dark:text-gray-400'>
-						No numeric data available for visualization
+						{t('visualization.messages.noNumericData')}
 					</div>
 				) : shouldUsePie ? (
 					<Pie data={chartData} options={options} />
@@ -209,7 +213,7 @@ export default function DataVisualization({ data }: DataVisualizationProps) {
 		console.error('Visualization error:', error);
 		return (
 			<div className='text-red-500 dark:text-red-400 p-4 bg-red-50 dark:bg-red-900/20 rounded'>
-				Unable to visualize data: Invalid or unsupported data format
+				{t('visualization.errors.invalidFormat')}
 			</div>
 		);
 	}

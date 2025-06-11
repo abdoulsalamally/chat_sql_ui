@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect } from 'react';
 import { Database, ChevronDown, ChevronRight, Table2 } from 'lucide-react';
 
@@ -13,6 +14,7 @@ interface DatabaseSidebarProps {
 }
 
 export default function DatabaseSidebar({ dbUri }: DatabaseSidebarProps) {
+  const { t } = useTranslation();
   const [tables, setTables] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isExpanded, setIsExpanded] = useState(true);
@@ -70,14 +72,16 @@ export default function DatabaseSidebar({ dbUri }: DatabaseSidebarProps) {
 
   return (
     <div className="w-64 bg-gray-50 dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 h-full overflow-y-auto
-    scrollbar-thin scrollbar-thumb-gray-300 dark:scrollbar-thumb-gray-600 
-    scrollbar-track-gray-100 dark:scrollbar-track-gray-800/50
-    hover:scrollbar-thumb-gray-400 dark:hover:scrollbar-thumb-gray-500">
+      scrollbar-thin scrollbar-thumb-gray-300 dark:scrollbar-thumb-gray-600 
+      scrollbar-track-gray-100 dark:scrollbar-track-gray-800/50
+      hover:scrollbar-thumb-gray-400 dark:hover:scrollbar-thumb-gray-500">
       {/* Title section */}
       <div className="bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-700 dark:to-blue-800 p-4">
-        <h2 className="text-white font-medium text-lg">Database Explorer</h2>
+        <h2 className="text-white font-medium text-lg">
+          {t('database.explorer.title')}
+        </h2>
         <p className="text-blue-100 dark:text-blue-200 text-sm mt-1">
-          {typeof dbUri === 'string' ? 'PostgreSQL' : 'MySQL'} Connection
+          {t(`database.explorer.connection.${typeof dbUri === 'string' ? 'postgresql' : 'mysql'}`)}
         </p>
       </div>
 
@@ -89,9 +93,11 @@ export default function DatabaseSidebar({ dbUri }: DatabaseSidebarProps) {
           <div className="flex items-center gap-2">
             <Database className="w-5 h-5 text-blue-600 dark:text-blue-400" />
             <span className="font-medium text-gray-700 dark:text-gray-200">
-              DB Tables
+              {t('database.explorer.tables.title')}
               <span className="ml-2 text-sm text-gray-500 dark:text-gray-400">
-                ({isLoading ? '...' : tables.length})
+                {isLoading 
+                  ? '...' 
+                  : t('database.explorer.tables.count', { count: tables.length })}
               </span>
             </span>
           </div>
@@ -107,10 +113,12 @@ export default function DatabaseSidebar({ dbUri }: DatabaseSidebarProps) {
             {isLoading ? (
               <div className="flex items-center gap-2 p-2 text-sm text-gray-500 dark:text-gray-400">
                 <div className="animate-spin w-4 h-4 border-2 border-blue-600 dark:border-blue-400 border-t-transparent rounded-full" />
-                Loading tables...
+                {t('database.explorer.tables.loading')}
               </div>
             ) : tables.length === 0 ? (
-              <div className="p-2 text-sm text-gray-500 dark:text-gray-400">No tables found</div>
+              <div className="p-2 text-sm text-gray-500 dark:text-gray-400">
+                {t('database.explorer.tables.empty')}
+              </div>
             ) : (
               tables.map((table) => (
                 <div

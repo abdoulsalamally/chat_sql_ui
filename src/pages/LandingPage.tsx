@@ -1,25 +1,27 @@
 import { Link } from 'react-router-dom';
 import { MessageSquare, Users, ArrowRight, Github, Twitter, Linkedin, Database, BotMessageSquare } from 'lucide-react';
 import { ContactForm, Navbar } from '../components';
+import { useTranslation } from 'react-i18next';
 
 export default function LandingPage() {
+  const { t } = useTranslation();
+
   return (
     <div className="bg-transparent">
       <Navbar />
 
-      {/* Hero Section - Updated to match working Features section structure */}
+      {/* Hero Section */}
       <section className="pt-32 pb-20 px-4 bg-white dark:bg-gray-800">
         <div className="max-w-7xl mx-auto">
           <div className="text-center">
             <h1 className="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6">
-              Talk to Your Database <br />
+              {t('landing.hero.title')} <br />
               <span className="bg-gradient-to-r from-blue-600 to-blue-400 dark:from-blue-500 dark:to-blue-300 bg-clip-text text-transparent">
-                Like a Human
+                {t('landing.hero.subtitle')}
               </span>
             </h1>
             <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto">
-              Transform your database interactions with natural language queries.
-              Get insights faster, easier, and more intuitively than ever before.
+              {t('landing.hero.description')}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
@@ -31,7 +33,7 @@ export default function LandingPage() {
                   transition-colors text-lg font-medium
                   shadow-lg shadow-blue-500/20 dark:shadow-blue-800/30"
               >
-                Try It Now
+                {t('landing.hero.tryNow')}
                 <ArrowRight className="w-5 h-5" />
               </Link>
               <a
@@ -44,7 +46,7 @@ export default function LandingPage() {
                   transition-colors text-lg font-medium
                   border border-gray-200 dark:border-gray-700"
               >
-                Learn More
+                {t('landing.hero.learnMore')}
               </a>
             </div>
           </div>
@@ -55,34 +57,40 @@ export default function LandingPage() {
       <section id="features" className="py-20 bg-gray-50 dark:bg-gray-900">
         <div className="max-w-7xl mx-auto px-4">
           <h2 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-12">
-            Why Choose Agentic SQL?
+            {t('landing.features.title')}
           </h2>
           <div className="grid md:grid-cols-3 gap-8">
             <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm">
               <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mb-4">
                 <MessageSquare className="w-6 h-6 text-blue-600 dark:text-blue-400" />
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">Natural Language Queries</h3>
+              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                {t('landing.features.naturalLanguage.title')}
+              </h3>
               <p className="text-gray-600 dark:text-gray-300">
-                Ask questions in plain English and get your answers instantly. No SQL knowledge required.
+                {t('landing.features.naturalLanguage.description')}
               </p>
             </div>
             <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm">
               <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center mb-4">
                 <Database className="w-6 h-6 text-green-600 dark:text-green-400" />
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">Smart Data Analysis</h3>
+              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                {t('landing.features.smartAnalysis.title')}
+              </h3>
               <p className="text-gray-600 dark:text-gray-300">
-                Get intelligent insights and visualizations from your data automatically.
+                {t('landing.features.smartAnalysis.description')}
               </p>
             </div>
             <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm">
               <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center mb-4">
                 <Users className="w-6 h-6 text-purple-600 dark:text-purple-400" />
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">Team Friendly</h3>
+              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                {t('landing.features.teamFriendly.title')}
+              </h3>
               <p className="text-gray-600 dark:text-gray-300">
-                Perfect for teams of all technical levels. Democratize data access in your organization.
+                {t('landing.features.teamFriendly.description')}
               </p>
             </div>
           </div>
@@ -95,7 +103,7 @@ export default function LandingPage() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">
-                Powerful Features for Data Analysis
+                {t('landing.product.title')}
               </h2>
               <div className="space-y-4">
                 <div className="flex items-start gap-4">
@@ -104,10 +112,10 @@ export default function LandingPage() {
                   </div>
                   <div>
                     <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">
-                      Instant Visual Insights
+                      {t('landing.product.visualInsights.title')}
                     </h3>
                     <p className="text-gray-600 dark:text-gray-300">
-                      Automatically generate charts and graphs from your query results.
+                      {t('landing.product.visualInsights.description')}
                     </p>
                   </div>
                 </div>
@@ -117,10 +125,10 @@ export default function LandingPage() {
                   </div>
                   <div>
                     <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">
-                      Query Optimization
+                      {t('landing.product.optimization.title')}
                     </h3>
                     <p className="text-gray-600 dark:text-gray-300">
-                      AI-powered query optimization for faster results.
+                      {t('landing.product.optimization.description')}
                     </p>
                   </div>
                 </div>
@@ -130,10 +138,10 @@ export default function LandingPage() {
                   </div>
                   <div>
                     <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">
-                      Export & Share
+                      {t('landing.product.export.title')}
                     </h3>
                     <p className="text-gray-600 dark:text-gray-300">
-                      Export results in multiple formats and share insights with your team.
+                      {t('landing.product.export.description')}
                     </p>
                   </div>
                 </div>
@@ -141,7 +149,7 @@ export default function LandingPage() {
             </div>
             <div className="bg-gray-900 dark:bg-gray-950 rounded-lg p-8 aspect-video">
               <div className="h-full w-full flex items-center justify-center text-gray-400 dark:text-gray-500 text-sm">
-                Product Demo Video
+                {t('landing.product.demoVideo')}
               </div>
             </div>
           </div>
@@ -153,10 +161,10 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">
-              Get in Touch
+              {t('landing.contact.title')}
             </h2>
             <p className="text-gray-600 dark:text-gray-300 mb-8">
-              Have questions about Agentic SQL? We're here to help! Reach out to our team.
+              {t('landing.contact.description')}
             </p>
             <div className="flex justify-center gap-6 mb-12">
               <a href="https://github.com/abdoulsalamally" target='_blank' className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">
@@ -185,7 +193,7 @@ export default function LandingPage() {
               </span>
             </Link>
             <div className="text-sm text-gray-600 dark:text-gray-400">
-              © {new Date().getFullYear()} AgenticSQL. All rights reserved.
+              {t('landing.footer.copyright', { year: new Date().getFullYear() })}
             </div>
           </div>
         </div>

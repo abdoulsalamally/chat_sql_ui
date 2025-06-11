@@ -7,8 +7,10 @@ import DBSettingsModal from '../components/DBSettingsModal';
 import SampleQueries from '../components/SampleQueries';
 import { Navbar } from '../components';
 import DatabaseSidebar from '../components/DatabaseSidebar';
+import { useTranslation } from 'react-i18next';
 
 function ChatPage() {
+  const { t } = useTranslation();
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -92,12 +94,12 @@ function ChatPage() {
       const errorMessage: Message = {
         id: Date.now().toString(),
         role: 'assistant',
-        content: 'Please configure your database settings before running queries.',
+        content: t('chat.messages.errorDb'),
         timestamp: new Date(),
         result: {
           data: [],
           info: {
-            error: 'Database not configured',
+            error: t('chat.errors.dbNotConfigured'),
             columns: []
           }
         },
@@ -153,17 +155,16 @@ function ChatPage() {
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
-        content: 'Sorry, there was an error executing your query.',
+        content: t('chat.messages.errorGeneric'),
         timestamp: new Date(),
         result: {
           data: [],
           info: {
-            error: error instanceof Error ? error.message : 'Unknown error',
+            error: error instanceof Error ? error.message : t('chat.errors.unknown'),
             columns: []
           }
         },
       };
-
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
       setIsLoading(false);
@@ -252,11 +253,11 @@ function ChatPage() {
             <div className="max-w-4xl mx-auto mt-40">
               {!dbSettings.dbUri ? (
                 <div className="text-center text-gray-500 dark:text-gray-400 mt-8">
-                  Please configure your database settings first
+                  {t('chat.messages.configureDb')}
                 </div>
               ) : messages.length === 0 ? (
                 <div className="text-center text-gray-500 dark:text-gray-400 mt-8">
-                  Start by entering a database query or question
+                  {t('chat.messages.startPrompt')}
                 </div>
               ) : (
                 <>
@@ -286,6 +287,7 @@ function ChatPage() {
                   <button
                     type="button"
                     onClick={refreshSuggestions}
+                    title={t('chat.buttons.suggestions')}
                     className={`p-2 rounded-lg border transition-all duration-200
                       ${showSampleQueries 
                         ? 'bg-blue-50 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-800' 
@@ -302,7 +304,7 @@ function ChatPage() {
                     type="text"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    placeholder={dbSettings.dbUri ? "Enter your query or question..." : "Configure database settings first"}
+                    placeholder={dbSettings.dbUri ? t('chat.placeholder.default') : t('chat.placeholder.noDb')}
                     className="w-full rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 
                       bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100
                       focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400
@@ -324,7 +326,7 @@ function ChatPage() {
                     flex items-center gap-2"
                 >
                   <Send className="w-4 h-4" />
-                  {isLoading ? 'Running...' : 'Send'}
+                  {isLoading ? t('chat.buttons.running') : t('chat.buttons.send')}
                 </button>
               </form>
             </div>
