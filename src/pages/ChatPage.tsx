@@ -55,13 +55,17 @@ function ChatPage() {
       setSuggestionsError(undefined);
       
       try {
+            // Get current language from i18n
+         const currentLanguage = localStorage.getItem('i18nextLng') || 'en';
+
         const response = await fetch('http://localhost:5000/api/getSuggestions', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            uri: dbSettings.dbUri
+            uri: dbSettings.dbUri,
+            language: currentLanguage
           }),
         });
 
@@ -88,6 +92,9 @@ function ChatPage() {
     if (!input.trim() || isLoading) return;
 
     setShowSampleQueries(false);
+
+    // Get current language from i18n
+    const currentLanguage = localStorage.getItem('i18nextLng') || 'en';
 
     if (!dbSettings.dbUri) {
       setIsSettingsOpen(true);
@@ -123,7 +130,8 @@ function ChatPage() {
       const getResultsApiUrl = 'http://localhost:5000/api/getResult';
       const payload: QueryRequest = {
         query: input,
-        uri: dbSettings.dbUri
+        uri: dbSettings.dbUri,
+        language: currentLanguage // Add language to payload
       };
 
       const response = await fetch(getResultsApiUrl, {
@@ -197,13 +205,15 @@ function ChatPage() {
     setSuggestionsError(undefined);
     
     try {
+      const currentLanguage = localStorage.getItem('i18nextLng') || 'en';
       const response = await fetch('http://localhost:5000/api/getSuggestions', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          uri: dbSettings.dbUri
+          uri: dbSettings.dbUri,
+          language: currentLanguage
         }),
       });
 

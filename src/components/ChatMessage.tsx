@@ -68,13 +68,16 @@ export default function ChatMessage({ message }: ChatMessageProps) {
     
     setIsLoading(true);
     try {
+      const currentLanguage = localStorage.getItem('i18nextLng') || 'en';
+
       const response = await fetch('http://localhost:5000/api/text-to-speech', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          text: message?.result?.info?.natural_response
+          text: message?.result?.info?.natural_response,
+          language:currentLanguage
         }),
       });
 
