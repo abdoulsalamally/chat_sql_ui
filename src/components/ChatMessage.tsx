@@ -3,6 +3,7 @@ import { Message } from '../types';
 import { User, Bot, Database, ArrowRight, Lightbulb, Table2, Columns, Copy, Download, Check, BotMessageSquare, Play, Pause } from 'lucide-react';
 import DataVisualization from './DataVisualization';
 import { useTranslation } from 'react-i18next';
+import ReactMarkdown from 'react-markdown'
 
 interface ChatMessageProps {
   message: Message;
@@ -198,9 +199,16 @@ export default function ChatMessage({ message }: ChatMessageProps) {
                             <h3 className="font-medium text-blue-900 dark:text-blue-100 mb-1">
                               {t('chat.message.query.naturalReply')}
                             </h3>
-                            <p className="text-blue-800 dark:text-blue-200 whitespace-pre-line">
+                            {/* <p className="text-blue-800 dark:text-blue-200 whitespace-pre-line">
                               {message?.result?.info?.natural_response}
-                            </p>
+                            </p> */}
+                            <ReactMarkdown components={{
+                              p: ({children}) => <p className="text-base/8 text-blue-800 dark:text-blue-200">{children}</p>,
+                              ul: ({children}) => <ul className="text-blue-800 dark:text-blue-200">{children}</ul>,
+                              li: ({children}) => <li className="text-blue-800 dark:text-blue-200">{children}</li>
+                            }}>
+                              {message?.result?.info?.natural_response || ''}
+                            </ReactMarkdown>
                           </div>
                         </div>
                       </div>
