@@ -147,10 +147,17 @@ export default function LandingPage() {
                 </div>
               </div>
             </div>
-            <div className="bg-gray-900 dark:bg-gray-950 rounded-lg p-8 aspect-video">
-              <div className="h-full w-full flex items-center justify-center text-gray-400 dark:text-gray-500 text-sm">
-                {t('landing.product.demoVideo')}
-              </div>
+            <div className="bg-gray-900 dark:bg-gray-950 rounded-lg p-0 aspect-video overflow-hidden flex items-center justify-center">
+              <iframe
+              width="100%"
+              height="100%"
+              // src="https://www.youtube.com/embed/lcPc_tiTanQ"
+              title={t('landing.product.demoVideo')}
+              style={{ border: 0 }}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="w-full h-full"
+              ></iframe>
             </div>
           </div>
         </div>
