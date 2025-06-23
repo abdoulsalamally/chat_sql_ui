@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Send } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { API_ROUTE } from '../../config';
 
 export default function ContactForm() {
   const [email, setEmail] = useState('');
@@ -13,7 +14,7 @@ export default function ContactForm() {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch('http://localhost:8080/api/contact', {
+      const response = await fetch(`${API_ROUTE}/api/contact`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

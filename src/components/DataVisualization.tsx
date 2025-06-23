@@ -14,6 +14,7 @@ import { Bar, Line, Pie } from 'react-chartjs-2';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
+
 ChartJS.register(
 	CategoryScale,
 	LinearScale,

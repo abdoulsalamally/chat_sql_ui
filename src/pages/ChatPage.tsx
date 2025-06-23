@@ -8,6 +8,7 @@ import SampleQueries from '../components/SampleQueries';
 import { Navbar } from '../components';
 import DatabaseSidebar from '../components/DatabaseSidebar';
 import { useTranslation } from 'react-i18next';
+import { API_ROUTE } from '../../config';
 
 function ChatPage() {
   const { t } = useTranslation();
@@ -58,7 +59,7 @@ function ChatPage() {
             // Get current language from i18n
          const currentLanguage = localStorage.getItem('i18nextLng') || 'en';
 
-        const response = await fetch('http://localhost:5000/api/getSuggestions', {
+        const response = await fetch(`${API_ROUTE}api/getSuggestions`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -127,7 +128,7 @@ function ChatPage() {
     setIsLoading(true);
 
     try {
-      const getResultsApiUrl = 'http://localhost:5000/api/getResult';
+      const getResultsApiUrl = `${API_ROUTE}api/getResult`;
       const payload: QueryRequest = {
         query: input,
         uri: dbSettings.dbUri,
@@ -206,7 +207,7 @@ function ChatPage() {
     
     try {
       const currentLanguage = localStorage.getItem('i18nextLng') || 'en';
-      const response = await fetch('http://localhost:5000/api/getSuggestions', {
+      const response = await fetch(`${API_ROUTE}api/getSuggestions`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

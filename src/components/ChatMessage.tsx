@@ -4,6 +4,7 @@ import { User, Bot, Database, ArrowRight, Lightbulb, Table2, Columns, Copy, Down
 import DataVisualization from './DataVisualization';
 import { useTranslation } from 'react-i18next';
 import ReactMarkdown from 'react-markdown'
+import { API_ROUTE } from '../../config';
 
 interface ChatMessageProps {
   message: Message;
@@ -71,7 +72,7 @@ export default function ChatMessage({ message }: ChatMessageProps) {
     try {
       const currentLanguage = localStorage.getItem('i18nextLng') || 'en';
 
-      const response = await fetch('http://localhost:5000/api/text-to-speech', {
+      const response = await fetch(`${API_ROUTE}api/text-to-speech`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

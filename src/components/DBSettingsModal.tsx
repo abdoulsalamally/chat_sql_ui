@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, Database, CheckCircle2, XCircle, Loader2, Bot, Settings as SettingsIcon, Sparkles, Brain } from 'lucide-react';
 import { Settings } from '../types';
 import { useTranslation } from 'react-i18next';
+import { API_ROUTE } from '../../config';
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -112,7 +113,7 @@ export default function SettingsModal({ isOpen, onClose, onSave, initialSettings
     setErrorMessage('');
 
     try {
-      const baseUrl = 'http://localhost:5000/api';
+      const baseUrl = `${API_ROUTE}api`;
       const endpoint = useDefaultDb ? '/testConnection' : '/testConnection_mysql';
       const payload = useDefaultDb
         ? { uri: DEFAULT_DB_URI }

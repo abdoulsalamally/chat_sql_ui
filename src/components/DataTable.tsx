@@ -1,5 +1,6 @@
 import React from 'react';
 
+
 interface DataTableProps {
   data: any[];
   columns: string[];

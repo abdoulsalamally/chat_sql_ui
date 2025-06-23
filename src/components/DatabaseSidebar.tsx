@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect } from 'react';
 import { Database, ChevronDown, ChevronRight, Table2 } from 'lucide-react';
+import { API_ROUTE } from '../../config';
 
 interface DatabaseSidebarProps {
   dbUri: string | {
@@ -38,7 +39,7 @@ export default function DatabaseSidebar({ dbUri }: DatabaseSidebarProps) {
               }
             };
 
-        const response = await fetch('http://localhost:5000/api/getTables', {
+        const response = await fetch(`${API_ROUTE}api/getTables`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
