@@ -50,7 +50,7 @@ function ChatPage() {
 
   useEffect(() => {
     const fetchSuggestions = async () => {
-      if (!dbSettings.dbUri) return;
+      // if (!dbSettings.dbUri) return;
       
       setIsSuggestionsLoading(true);
       setSuggestionsError(undefined);
@@ -65,7 +65,6 @@ function ChatPage() {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            uri: dbSettings.dbUri,
             language: currentLanguage
           }),
         });
@@ -86,7 +85,7 @@ function ChatPage() {
     };
 
     fetchSuggestions();
-  }, [dbSettings.dbUri]);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -97,24 +96,24 @@ function ChatPage() {
     // Get current language from i18n
     const currentLanguage = localStorage.getItem('i18nextLng') || 'en';
 
-    if (!dbSettings.dbUri) {
-      setIsSettingsOpen(true);
-      const errorMessage: Message = {
-        id: Date.now().toString(),
-        role: 'assistant',
-        content: t('chat.messages.errorDb'),
-        timestamp: new Date(),
-        result: {
-          data: [],
-          info: {
-            error: t('chat.errors.dbNotConfigured'),
-            columns: []
-          }
-        },
-      };
-      setMessages((prev) => [...prev, errorMessage]);
-      return;
-    }
+    // if (!dbSettings.dbUri) {
+    //   setIsSettingsOpen(true);
+    //   const errorMessage: Message = {
+    //     id: Date.now().toString(),
+    //     role: 'assistant',
+    //     content: t('chat.messages.errorDb'),
+    //     timestamp: new Date(),
+    //     result: {
+    //       data: [],
+    //       info: {
+    //         error: t('chat.errors.dbNotConfigured'),
+    //         columns: []
+    //       }
+    //     },
+    //   };
+    //   setMessages((prev) => [...prev, errorMessage]);
+    //   return;
+    // }
 
     const userMessage: Message = {
       id: Date.now().toString(),
@@ -131,7 +130,6 @@ function ChatPage() {
       const getResultsApiUrl = `${API_ROUTE}api/getResult`;
       const payload: QueryRequest = {
         query: input,
-        uri: dbSettings.dbUri,
         language: currentLanguage // Add language to payload
       };
 
@@ -193,7 +191,7 @@ function ChatPage() {
 
   // Modify the refreshSuggestions function
   const refreshSuggestions = async () => {
-    if (!dbSettings.dbUri) return;
+    // if (!dbSettings.dbUri) return;
     
     // If queries are already shown, just hide them
     // if (showSampleQueries) {
@@ -213,7 +211,6 @@ function ChatPage() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          uri: dbSettings.dbUri,
           language: currentLanguage
         }),
       });
@@ -249,11 +246,11 @@ function ChatPage() {
       {/* Main content area including sidebar and chat */}
       <div className="flex flex-1 overflow-hidden">
         {/* Sidebar */}
-        {dbSettings.dbUri && (
+    
           <div className="flex-shrink-0">
-            <DatabaseSidebar dbUri={dbSettings.dbUri} />
+            <DatabaseSidebar />
           </div>
-        )}
+        
 
         {/* Chat area with footer */}
         <div className="flex flex-col flex-1 bg-white dark:bg-gray-800">
@@ -262,11 +259,7 @@ function ChatPage() {
             scrollbar-track-gray-100 dark:scrollbar-track-gray-800/50
             hover:scrollbar-thumb-gray-400 dark:hover:scrollbar-thumb-gray-500">
             <div className="max-w-4xl mx-auto mt-40">
-              {!dbSettings.dbUri ? (
-                <div className="text-center text-gray-500 dark:text-gray-400 mt-8">
-                  {t('chat.messages.configureDb')}
-                </div>
-              ) : messages.length === 0 ? (
+              {messages.length === 0 ? (
                 <div className="text-center text-gray-500 dark:text-gray-400 mt-8">
                   {t('chat.messages.startPrompt')}
                 </div>
@@ -284,7 +277,7 @@ function ChatPage() {
 
           <footer className="border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
             <div className="max-w-4xl mx-auto p-4">
-              {dbSettings.dbUri && showSampleQueries && (
+              {showSampleQueries && (
                 <SampleQueries 
                   queries={sampleQueries} 
                   onQueryClick={handleSampleQueryClick}
@@ -315,7 +308,7 @@ function ChatPage() {
                     type="text"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    placeholder={dbSettings.dbUri ? t('chat.placeholder.default') : t('chat.placeholder.noDb')}
+                    placeholder={t('chat.placeholder.default')}
                     className="w-full rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 
                       bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100
                       focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400

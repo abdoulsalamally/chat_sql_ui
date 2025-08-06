@@ -3,18 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { Database, ChevronDown, ChevronRight, Table2 } from 'lucide-react';
 import { API_ROUTE } from '../../config';
 
-interface DatabaseSidebarProps {
-  dbUri: string | {
-    dialect: string;
-    username: string;
-    password: string;
-    host: string;
-    port: number;
-    database: string;
-  };
-}
-
-export default function DatabaseSidebar({ dbUri }: DatabaseSidebarProps) {
+export default function DatabaseSidebar() {
   const { t } = useTranslation();
   const [tables, setTables] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -23,28 +12,11 @@ export default function DatabaseSidebar({ dbUri }: DatabaseSidebarProps) {
   useEffect(() => {
     const fetchTables = async () => {
       try {
-        // Format the request body based on URI type
-        const requestBody = typeof dbUri === 'string' 
-          ? { uri: dbUri }
-          : {
-              uri: {
-                ...dbUri,
-                // Ensure all required MySQL connection parameters are present
-                dialect: 'mysql',
-                username: dbUri.username || '',
-                password: dbUri.password || '',
-                host: dbUri.host || 'localhost',
-                port: dbUri.port || 3306,
-                database: dbUri.database || ''
-              }
-            };
-
         const response = await fetch(`${API_ROUTE}api/getTables`, {
-          method: 'POST',
+          method: 'GET',
           headers: {
             'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(requestBody),
+          }
         });
 
         if (!response.ok) {
@@ -62,11 +34,8 @@ export default function DatabaseSidebar({ dbUri }: DatabaseSidebarProps) {
       }
     };
 
-    if (dbUri) {
-      setIsLoading(true);
-      fetchTables();
-    }
-  }, [dbUri]);
+    fetchTables();
+  }, []);
 
   console.log("Tables fetched:", tables);
   
@@ -81,9 +50,7 @@ export default function DatabaseSidebar({ dbUri }: DatabaseSidebarProps) {
         <h2 className="text-white font-medium text-lg">
           {t('database.explorer.title')}
         </h2>
-        <p className="text-blue-100 dark:text-blue-200 text-sm mt-1">
-          {t(`database.explorer.connection.${typeof dbUri === 'string' ? 'postgresql' : 'mysql'}`)}
-        </p>
+       
       </div>
 
       <div className="p-4">

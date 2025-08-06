@@ -136,7 +136,7 @@ export default function Navbar({ showSettings, onSettingsClick, settingsStatus }
                 ))}
               </div>
               
-              <div className="relative">
+              {/* <div className="relative">
                 <button
                   onClick={onSettingsClick}
                   onMouseEnter={() => !settingsStatus?.hasDbUri}
@@ -170,7 +170,7 @@ export default function Navbar({ showSettings, onSettingsClick, settingsStatus }
                     </div>
                   </div>
                 )}
-              </div>
+              </div> */}
             </div>
           ) : (
             <nav className="hidden md:flex items-center gap-8">

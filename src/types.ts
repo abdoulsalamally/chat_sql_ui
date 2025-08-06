@@ -26,7 +26,6 @@ export interface QueryDesc {
 
 export interface QueryRequest {
   query: string;
-  uri: string;
   language: string;
 }
 
