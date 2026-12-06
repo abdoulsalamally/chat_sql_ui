@@ -16,22 +16,10 @@ function ChatPage() {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [dbSettings, setDbSettings] = useState<Settings>(() => {
-    try {
-      const savedSettings = localStorage.getItem('DbSettings'); // Note: Changed from 'dbSettings' to 'DbSettings'
-      if (savedSettings) {
-        const parsed = JSON.parse(savedSettings);
-        return {
-          dbName: parsed.dbName || '',
-          dbUri: parsed.dbUri || '',
-          aiModel: parsed.aiModel || 'openai'
-        };
-      }
-      return { dbName: '', dbUri: '', aiModel: 'openai' };
-    } catch (error) {
-      console.error('Error loading settings:', error);
-      return { dbName: '', dbUri: '', aiModel: 'openai' };
-    }
+  const [dbSettings, setDbSettings] = useState<Settings>({
+    dbName: 'Server-configured database',
+    dbUri: 'server-configured',
+    aiModel: 'openai',
   });
   const [showTooltip, setShowTooltip] = useState(false);
   const [showSampleQueries, setShowSampleQueries] = useState(true);
