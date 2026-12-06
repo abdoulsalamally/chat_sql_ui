@@ -95,7 +95,7 @@ npm run preview
 
 ## Configuration note
 
-The settings interface includes database connection fields and an AI-model selector. In the current implementation, the main chat request sends only the question and language; the backend obtains its database connection from its own server-side configuration, and the SQL-generation service currently calls Gemini. Do not assume that saving a connection in the frontend settings modal changes the database used by the chat API.
+The settings interface tests the database connection configured on the backend. It does not collect or persist database credentials. The current chat flow uses the backend's configured AI provider (Gemini); it does not switch providers based on a frontend setting.
 
 Database credentials and AI-provider keys belong in the backend environment, not in frontend source code.
 
