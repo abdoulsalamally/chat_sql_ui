@@ -14,7 +14,7 @@ This repository contains the frontend of ChatSQL. The Express API and database/A
 - Download query results as CSV
 - Text-to-speech playback for assistant summaries using the backend API
 - Light and dark themes
-- Database settings interface for connection testing and AI-provider selection
+- Database connection status and testing against the backend-configured database
 
 ## Technology
 
@@ -52,13 +52,13 @@ npm install
 
 ### 2. Configure the backend URL
 
-Edit config.tsx and set API_ROUTE to the URL where the backend is running. The current source defaults to:
+Create a local `.env.local` file (or set this variable in your deployment environment):
 
-~~~ts
-export const API_ROUTE = 'http://localhost:3000/'
+~~~env
+VITE_API_URL=http://localhost:3000
 ~~~
 
-Keep the trailing slash because the frontend appends API paths to this value.
+The value is the backend base URL without a trailing slash. The frontend adds API paths automatically. The browser only tests the backend-managed database connection; it does not collect, store, or transmit database credentials.
 
 ### 3. Start the development server
 
