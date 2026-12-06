@@ -1,3 +1,3 @@
-//export const API_ROUTE = 'https://chatsql.huguestradecenter.com/'
-export const API_ROUTE = 'http://localhost:3000/'
+const configuredApiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
+export const API_ROUTE = `${configuredApiUrl.replace(/\/+$/, '')}/`;
