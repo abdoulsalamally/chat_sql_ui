@@ -90,7 +90,7 @@ npm run preview
 | --- | --- | --- |
 | POST | /api/getSuggestions | Retrieve suggested questions for the selected language |
 | POST | /api/getResult | Submit a natural-language database question |
-| POST | /api/testConnection | Test the backend-configured database connection |
+| GET | /api/testConnection | Test the backend-configured database connection |
 | POST | /api/text-to-speech | Generate audio for an assistant response |
 
 ## Configuration note
